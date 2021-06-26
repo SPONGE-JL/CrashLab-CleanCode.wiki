@@ -116,3 +116,7 @@ choose one to pick prefer method
   ```
 
 - Download App from [Homepage](https://www.jetbrains.com/ko-kr/idea/download/#section=mac)
+
+---
+
+## Next Read: [How to use](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/How-to-use)
