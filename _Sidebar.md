@@ -1,15 +1,15 @@
 # [Home](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Home)
 
-## Preparing
+# Preparing
 
 * [Prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites)  
 * [How to use](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/How-to-use)  
 
-## Posts
+# Posts
 
 ongoing! 🍀
 
-## Remains
+# Remains
 
 - [Clean Code](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-01.-Clean-Code)  
 - [Meaningful Names](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names)  
