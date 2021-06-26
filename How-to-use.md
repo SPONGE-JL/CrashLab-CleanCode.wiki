@@ -1,6 +1,4 @@
-# How to use
-
-## 1. check [prerequisites](./README-SETUP.md#prerequisites-for-macos).
+## 1. check [prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites).
 
 ## 2. Git Clone & Git Flow Setting
 
