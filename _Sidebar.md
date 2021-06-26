@@ -9,8 +9,6 @@
 
 ongoing! 🍀
 
----
-
 ## Remains
 
 - [Clean Code](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-01.-Clean-Code)  
