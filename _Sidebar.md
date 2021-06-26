@@ -2,8 +2,8 @@
 
 ## Preparing
 
-* [Prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites)
-* [How to use](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/How-to-use)
+> * [Prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites)  
+> * [How to use](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/How-to-use)  
 
 ## Chapters
 
