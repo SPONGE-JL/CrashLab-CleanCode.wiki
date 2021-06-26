@@ -13,7 +13,7 @@
 > 04. [Comments](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-04.-Comments)  
 
 > 05. [Formatting](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Formatting)  
-> 06. [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Objects-and-Data-Structures)  
+> 06. [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures)  
 > 07. [Error Handling](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)  
 > 08. [Boundaries](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-08.-Boundaries)  
 
