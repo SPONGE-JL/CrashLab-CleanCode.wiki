@@ -17,7 +17,7 @@
 * [Error Handling](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)
 * [Boundaries](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-08.-Boundaries)
 
-* [Unit Tests](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit Tests)
+* [Unit Tests](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests)
 * [Classes](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-10.-Classes)
 * [Systems](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-11.-Systems)
 * [Emergence](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-12.-Emergence)
