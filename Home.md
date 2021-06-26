@@ -15,7 +15,7 @@ Read and talk about [Clean Code](https://enos.itcollege.ee/~jpoial/oop/naited/Cl
 > 04. 주석 - [Comments](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-04.-Comments)  
 
 > 05. 형식 맞추기 - [Formatting](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Formatting)  
-> 06. 객체와 자료 구조 - [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Objects-and-Data-Structures)  
+> 06. 객체와 자료 구조 - [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures)  
 > 07. 오류 처리 -[Error Handling](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)  
 > 08. 경계 - [Boundaries](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-08.-Boundaries)  
 
