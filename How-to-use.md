@@ -4,6 +4,8 @@
 
 - **Understand [git-flow](http://danielkummer.github.io/git-flow-cheatsheet/).**
 
+  ![git-flow-img](https://woowabros.github.io/img/2017-10-30/git-flow_overall_graph.png)
+
 - Clone Repository to your Mac.
 
   ```bash
