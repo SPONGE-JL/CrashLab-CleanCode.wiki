@@ -12,15 +12,21 @@
 * [Functions](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-03.-Meaningful-Names)
 * [Comments](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-04.-Comments)
 
+---
+
 * [Formatting](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Formatting)
 * [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Objects-and-Data-Structures)
 * [Error Handling](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)
 * [Boundaries](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-08.-Boundaries)
 
+---
+
 * [Unit Tests](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests)
 * [Classes](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-10.-Classes)
 * [Systems](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-11.-Systems)
 * [Emergence](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-12.-Emergence)
+
+---
 
 * [Concurrency](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-13.-Concurrency)
 * [Successive Refinement](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-14.-Successive-Refinement)
