@@ -7,11 +7,11 @@
 
 ## Posts
 
-🍀 (on going)
+(ongoing! 🍀)
 
 ---
 
-## Remain Chapters
+## Remains
 
 > 01. [Clean Code](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-01.-Clean-Code)  
 > 02. [Meaningful Names](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names)  
