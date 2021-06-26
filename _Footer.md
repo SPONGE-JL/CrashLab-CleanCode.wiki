@@ -1,6 +1,6 @@
----
+Thank you for reading!
 
-# Crash Study Team Members
+### Crash Study Team Members
 
 | Name                   | GitHub                                    | Profile                                            |
 | :--------------------- | :---------------------------------------- | :------------------------------------------------- |
