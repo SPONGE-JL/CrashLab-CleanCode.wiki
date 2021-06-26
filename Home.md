@@ -4,8 +4,8 @@ Read and talk about [Clean Code](https://enos.itcollege.ee/~jpoial/oop/naited/Cl
 
 ## How to prepare each seminar on 'Git-Flow'
 
-- [Prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites)
-- [How to use](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/How-to-use)
+> - [Prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites)  
+> - [How to use](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/How-to-use)  
 
 ## Contents
 
