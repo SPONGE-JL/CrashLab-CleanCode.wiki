@@ -28,11 +28,3 @@ Read and talk about [Clean Code](https://enos.itcollege.ee/~jpoial/oop/naited/Cl
 > 14. 점짐적인 개선 - [Successive Refinement](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-14.-Successive-Refinement)  
 > 15. JUnit 들여다보기 - [JUnit Internals](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-15.-JUnit-Internals)  
 > 16. SerialDate 리팩터링 - [Refactoring SerialDate](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-16.-Refactoring-SerialDate)  
-
----
-
-# Crash Study Team Members
-
-| Name                   | GitHub                                    | Profile                                            |
-| :--------------------- | :---------------------------------------- | :------------------------------------------------- |
-| Jeongyeol Lee (이정렬) | [SPONGE-JL](https://github.com/SPONGE-JL) | [LinkedIn](https://www.linkedin.com/in/sponge-jl/) |
