@@ -1,1 +1,1 @@
-🚀 It May be Launched by "___"
+🚀 2021.07.10 (SAT) 10:20-12:00 (100mins)
