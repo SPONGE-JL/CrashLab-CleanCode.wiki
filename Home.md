@@ -10,7 +10,7 @@ Read and talk about [Clean Code](https://enos.itcollege.ee/~jpoial/oop/naited/Cl
 ## Contents
 
 1. 깨끗한 코드 - [Clean Code](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-01.-Clean-Code)  
-2. 의미있는 이름 - [Meaningful Names](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names)  
+2. 의미있는 이름 - [Meaningful Names](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names) + [Extra](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names-Extra)  
 3. 함수 - [Functions](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-03.-Meaningful-Names)  
 4. 주석 - [Comments](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-04.-Comments)  
 
