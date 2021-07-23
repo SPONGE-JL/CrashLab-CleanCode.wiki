@@ -9,7 +9,7 @@
 
 ongoing! 🍀
 - [Clean Code](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-01.-Clean-Code)  
-- [Meaningful Names](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names)  
+- [Meaningful Names](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names) + [Extra](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names-Extra)  
 
 # Remains
 
