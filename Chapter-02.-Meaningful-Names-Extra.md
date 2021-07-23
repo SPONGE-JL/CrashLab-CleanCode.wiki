@@ -83,6 +83,8 @@ const newUser = UsersAPI.signUp(reqUser);
 이럴 때, 우리는 Factory Method,  
 **그 중에서도 Static Factory Method를 고민해 볼 수 있습니다.**
 
+---
+
 ## Intention of this Pattern | 패턴의 의도
 
 **정적 팩토리 메서드(Static Factory Method)**는 이런 상황의 해법 중 하나로 선택될 수 있습니다.
@@ -94,7 +96,7 @@ const newUser = UsersAPI.signUp(reqUser);
   - 팩토리 메서드에서만 생성자(constructor)에 접근할 수 있고 `new` 키워드를 사용할 수 있습니다.
   - 즉, 프로그램에서 대상 객체를 인스턴스로 생성하는 방법은 팩토리 메서드만을 이용하도록 합니다.
 
-### 구현 예제
+## 구현해 볼까요?
 
 [ Hands-on! ]
 
