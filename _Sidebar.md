@@ -7,7 +7,6 @@
 
 # Posts
 
-ongoing! 🍀
 - [Clean Code](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-01.-Clean-Code)  
 - [Meaningful Names](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names) + [Extra](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names-Extra)  
 - [Functions](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-03.-Meaningful-Names)  
@@ -15,6 +14,7 @@ ongoing! 🍀
 
 # Remains
 
+ongoing! 🍀
 - [Formatting](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Formatting)  
 - [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures)  
 - [Error Handling](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)  
