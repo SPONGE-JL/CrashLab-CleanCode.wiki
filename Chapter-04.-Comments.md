@@ -1,3 +1,6 @@
+2021.07.07 (SAT) 10:20-12:00 (100mins)  
+🚀 **Lead by. '[dev-river](https://github.com/dev-river)'**
+
 # 4장. 주석
 
 > 나쁜 코드에 주석을 달지마라. 새로 짜라!
