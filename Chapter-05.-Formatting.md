@@ -61,37 +61,37 @@ export default App;
 - 변수는 사용하는 위치에 최대한 가까이 선언한다.
 
   ```javascript
-    const confirmName = () => {
-      const name = getName();
-      if (name === 'test') {
-        return false;
-      }
-      return name;
+  const confirmName = () => {
+    const name = getName();
+    if (name === 'test') {
+      return false;
     }
+    return name;
+  }
   ```
 
 - 지역변수는 함수 맨 처음, 블록 상단, 루프 직전에 선언한다.
 - 루프를 제어하는 변수는 루프문 내부에 흔히 선언한다.
 
   ```javascript
-    const list = [1, 2, 4, 3, 5];
-    let sum = 0;
-    for (let num of list) {
-      sum += num;
-    }
+  const list = [1, 2, 4, 3, 5];
+  let sum = 0;
+  for (let num of list) {
+    sum += num;
+  }
   ```
 
   ```javascript
-    const hashIt = (data) => {
-      let hash = 0;
-      const length = data.length; // 지역 변수 선언
+  const hashIt = (data) => {
+    let hash = 0;
+    const length = data.length; // 지역 변수 선언
 
-      for (let i = 0; i < length; i++) {
-        const char = data.charCodeAt(i);
-        hash = ((hash << 5) - hash) + char;
-        hash &= hash;
-      }
+    for (let i = 0; i < length; i++) {
+      const char = data.charCodeAt(i);
+      hash = ((hash << 5) - hash) + char;
+      hash &= hash;
     }
+  }
   ```
 
 #### 2. 인스턴스 변수
@@ -180,32 +180,32 @@ Q. 그렇다면 괄호로 묶어주는 것이 더 바람직하지 않을까? �
 - 그러므로 선언문과 할당문을 별도로 정렬할 필요가 없다.
 
   ```javascript
-    // BAD
-    public class FitNessExpenditer implements ResponseSender {
-      private Socket          socket;
-      private InputStream     input;
-      private FitNesseContext context;
-    }
+  // BAD
+  public class FitNessExpenditer implements ResponseSender {
+    private Socket          socket;
+    private InputStream     input;
+    private FitNesseContext context;
+  }
 
-    public FitNEsseExpenditer(Socket s, FitNesseContext context) throws Exception {
-      this.context = context;
-      socket       = s;
-      input        = s.getInputStream();
-    }
+  public FitNEsseExpenditer(Socket s, FitNesseContext context) throws Exception {
+    this.context = context;
+    socket       = s;
+    input        = s.getInputStream();
+  }
   ```
   ```javascript
-    // GOOD
-    public class FitNessExpenditer implements ResponseSender {
-      private Socket socket;
-      private InputStream input;
-      private FitNesseContext context;
-    }
+  // GOOD
+  public class FitNessExpenditer implements ResponseSender {
+    private Socket socket;
+    private InputStream input;
+    private FitNesseContext context;
+  }
 
-    public FitNEsseExpenditer(Socket s, FitNesseContext context) throws Exception {
-      this.context = context;
-      socket = s;
-      input = s.getInputStream();
-    }
+  public FitNEsseExpenditer(Socket s, FitNesseContext context) throws Exception {
+    this.context = context;
+    socket = s;
+    input = s.getInputStream();
+  }
   ```
 
 ### 들여쓰기
