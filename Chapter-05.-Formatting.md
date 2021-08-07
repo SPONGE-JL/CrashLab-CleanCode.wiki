@@ -35,14 +35,14 @@
 - 이는 새로운 개념을 시작한다는 시각적 단서다.
   
 ```javascript
-  import React from 'react';
-  import MyComponent from './MyComponent';
+import React from 'react';
+import MyComponent from './MyComponent';
 
-  const App = () => {
-    return <MyComponent />
-  };
+const App = () => {
+  return <MyComponent />
+};
 
-  export default App;
+export default App;
 ```
 
 ### 세로 밀집도
