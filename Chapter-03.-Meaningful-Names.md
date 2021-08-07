@@ -17,7 +17,7 @@
 그 이유!
 "켄트가 코드를 보여줬을 때 나는 함수가 작아 놀랐다!"
 
-[kent](./image/kent.png)
+![kent](https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/seminar/Chapter03-Functions/image/kent.png?raw=true)
 K.Beck
 - 소프트웨어 방법론
   - 익스트림 프로그래밍
@@ -327,11 +327,3 @@ try {
 여기서 설명한 규칙을 따른다면 길이가 짧고, 이름이 좋고, 체계가 잡힌 함수가 나올 수 있다.
 하지만 `진짜 목표`는 함수를 잘 짜는 것이 아니라 `시스템을 풀어나가는 데 있다는 사실을 명심하기 바란다.`
 우리가 작성한 함수가 분명하고 정확한 언어로 깔끔하게 같이 맞아 떨어져야 이야기를 풀어가기 쉽다는 것을 명심하면 좋겠다.
-
-
-
-
-
-
-
-
