@@ -60,7 +60,7 @@
 #### 1. 변수선언
 - 변수는 사용하는 위치에 최대한 가까이 선언한다.
 
-```javascript
+  ```javascript
   const confirmName = () => {
     const name = getName();
     if (name === 'test') {
@@ -68,7 +68,7 @@
     }
     return name;
   }
-```
+  ```
 
 - 지역변수는 함수 맨 처음, 블록 상단, 루프 직전에 선언한다.
 - 루프를 제어하는 변수는 루프문 내부에 흔히 선언한다.
