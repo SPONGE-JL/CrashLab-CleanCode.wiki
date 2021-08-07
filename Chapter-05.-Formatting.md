@@ -1,4 +1,5 @@
-🚀 It May be Launched by "___"
+2021.08.14 (SAT) 10:20-12:00 (100mins)  
+🚀 **Lead by. '[sujin](https://github.com/devSujinKim)'**
 
 # Intro
 
