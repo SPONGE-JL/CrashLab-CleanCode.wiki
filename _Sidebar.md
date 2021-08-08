@@ -9,7 +9,7 @@
 
 - [Clean Code](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-01.-Clean-Code)  
 - [Meaningful Names](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names) + [Extra](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names-Extra)  
-- [Functions](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-03.-Meaningful-Names)  
+- [Functions](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-03.-Functions)  
 - [Comments](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-04.-Comments)  
 
 # Remains
