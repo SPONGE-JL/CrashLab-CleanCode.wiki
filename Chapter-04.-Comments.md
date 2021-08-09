@@ -75,6 +75,9 @@ if (employee.isEligibleForFullBenefits())
 
    자바 정규 표현식 참고자료
 
+   - [이메일에 대한 정규 표현식을 주석이 아닌 의미있는 이름으로 변경한 경우](https://github.com/dev-chloe/Simple-CRUD/blob/back/app/src/main/java/com/toyproject/simplecrudapp/utils/fixed/RegExp.java#L5)
+   - [변경된 이름으로 정규표현식을 적용한 예제](https://github.com/dev-chloe/Simple-CRUD/blob/back/app/src/main/java/com/toyproject/simplecrudapp/domains/req/UserReqDto.java#L20-L21)
+
 3. 의도를 설명하는 주석
 
    ```java
