@@ -52,7 +52,7 @@ export default App;
 - 의미 없는 주석은 자제한다.
 
 ### 수직 거리
-> 이 함수에서 호출하는 다른 함수를 찾기 위해 미로같은 코드를 뒤진 경험이 있는가? 🤦</br>
+> 이 함수에서 호출하는 다른 함수를 찾기 위해 미로같은 코드를 뒤진 경험이 있는가? 🤦  
 > 이 조각, 저 조각이 어디에 있는지 찾고 기억하는 데에 시간과 노력이 너무 많이 든다.
 
 - 서로 밀접한 개념은 세로로 가까이에 두며, 한 파일에 위치해야 한다.
@@ -102,13 +102,12 @@ export default App;
 
 #### 3. 종속 함수
 ```yaml
-  A 함수와 B 함수가 있다고 하자.
-  - A 함수가 B 함수를 호출한다면?
+A 함수와 B 함수가 있다고 하자:
+  A 함수가 B 함수를 호출한다면:
     - A 함수를 먼저 배치한다.
     - A, B 함수는 서로 가까운 위치에 선언해야 한다.
-
-  결과
-  - 호출되는 함수를 찾기 쉬워지며, 가독성도 높아진다.
+---
+결과: 호출되는 함수를 찾기 쉬워지며, 가독성도 높아진다.
 ```
 
 #### 4. 개념적 유사성
@@ -171,7 +170,9 @@ A. 대다수의 프로그래머들은 명백히 짧은 행을 선호하므로 �
     .reduce((acc, val) => acc + val.quantity, 0);
   ```
 - 연산자 우선순위를 강조하기 위해서도 공백을 사용한다. `return b*b - 4*a*c;`
-- 하지만.. Code Formatter등의 도구가 연산자 우선순위까지 고려하지 못하므로 공백을 임의로 넣어주더라도 사라지는 경우가 대부분.  
+- 하지만.. Code Formatter등의 도구가 연산자 우선순위까지 고려하지 못하므로   
+  **공백을 임의로 넣어주더라도 사라지는 경우가 대부분.**  
+
 Q. 그렇다면 괄호로 묶어주는 것이 더 바람직하지 않을까? 🤔
 
 #### 가로 정렬
@@ -186,26 +187,26 @@ Q. 그렇다면 괄호로 묶어주는 것이 더 바람직하지 않을까? �
     private Socket          socket;
     private InputStream     input;
     private FitNesseContext context;
-  }
 
-  public FitNEsseExpenditer(Socket s, FitNesseContext context) throws Exception {
-    this.context = context;
-    socket       = s;
-    input        = s.getInputStream();
+    public FitNEsseExpenditer(Socket s, FitNesseContext context) throws Exception {
+      this.context = context;
+      socket       = s;
+      input        = s.getInputStream();
+    }
   }
   ```
-  ```javascript
+  ```java
   // GOOD
   public class FitNessExpenditer implements ResponseSender {
     private Socket socket;
     private InputStream input;
     private FitNesseContext context;
-  }
 
-  public FitNEsseExpenditer(Socket s, FitNesseContext context) throws Exception {
-    this.context = context;
-    socket = s;
-    input = s.getInputStream();
+    public FitNEsseExpenditer(Socket s, FitNesseContext context) throws Exception {
+      this.context = context;
+      socket = s;
+      input = s.getInputStream();
+    }
   }
   ```
 
@@ -227,10 +228,11 @@ while(dis.read(buf, 0, readBufferSize) != -1)
 
 ### 팀 규칙
 > 팀에 속해있다면,
-> 팀 규칙을 가장 우선시 하고 선호해야 한다.
+> **팀 규칙을 가장 우선시 하고 선호해야 한다.**
 >
 > 처음 팀이 이루어 졌다면,
-> 코딩을 시작하기 전, 코딩 스타일을 의논(괄호를 어디에 넣을지, 네이밍은 어떻게 할지 등)하여 IDE Fomatter로 지정하여 구현하는 것이 옳은 방식이다.
+> 코딩을 시작하기 전, 코딩 스타일을 의논(괄호를 어디에 넣을지, 네이밍은 어떻게 할지 등)하여   
+> **IDE Fomatter로 지정하여 구현하는 것이 옳은 방식이다.**
 >
 > 좋은 소프트웨어 시스템은 읽기 쉬운 문서로 이루어진다.
 > 스타일은 일관적이고 매끄러워야 한다.
