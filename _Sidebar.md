@@ -11,13 +11,13 @@
 - [Meaningful Names](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names) + [Extra](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-02.-Meaningful-Names-Extra)  
 - [Functions](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-03.-Functions)  
 - [Comments](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-04.-Comments)  
+- [Formatting](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Formatting)  
 
 # Remains
 
 ongoing! 🍀
-- [Formatting](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Formatting)  
 - [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures)  
-  [ [Part.1](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part-1) / [Part.2](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part-2) ]
+  [Part.1](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part-1) / [Part.2](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part-2)
 - [Error Handling](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)  
 - [Boundaries](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-08.-Boundaries)  
 - [Unit Tests](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests)  
