@@ -1,5 +1,5 @@
 2021.07.17 (SAT) 10:20-12:00 (100mins)  
-🚀 **Lead by. '[Sunghyun Kim](https://github.com/dev-chloe)'**
+🚀 **Lead by. '[Sunghyun](https://github.com/dev-chloe)'**
 
 
 ## 의도를 분명히 밝혀라
