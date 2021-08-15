@@ -1,5 +1,5 @@
 2021.08.14 (SAT) 10:20-12:00 (100mins)  
-🚀 **Lead by. '[sujin](https://github.com/devSujinKim)'**
+🚀 **Lead by. '[Sujin](https://github.com/devSujinKim)'**
 
 # Intro
 
