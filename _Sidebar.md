@@ -13,8 +13,8 @@
 - [Comments](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-04.-Comments)  
 - [Formatting](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-05.-Formatting)  
 - [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures)  
-  - [Part.1 - Object/Procedural Oriented](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.1)  
-  - [Part.2 - Law of Demeter](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.2)
+  [Part.1 Object/Procedural Oriented](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.1)  
+  [Part.2 Law of Demeter](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.2)
 
 # Remains
 
