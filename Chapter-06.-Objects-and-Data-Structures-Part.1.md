@@ -190,7 +190,7 @@ public class Geometry {
   _객체 지향 프로그래머가 위 코드를 본다면 코웃음 칠지도 모르지만, 절차적이라서 비판한다면 맞는 말이다._
 - 도형의 둘레를 구하는 `perimeter(Object shape)` 함수를 추가로 구현한다면?  
   **놀랍게도** `Geometry` 클래스에 의존하는 다른 도형 클래스들의 변화 없이 추가할 수 있다.
-- 반대로 새로운 도형을 추한한다면? 예를 들어 `Pentagon`(정오각형)을 추가한다면?  
+- 반대로 새로운 도형을 추가한다면? 예를 들어 `Pentagon`(정오각형)을 추가한다면?  
   **당연하게도** `Geometry` 클래스에 속한 모든 함수를 고쳐야한다.
 
 <br>
@@ -206,7 +206,7 @@ public interface Shape {
 
 public class Square implements Shape {
   private Point topLeft;
-  public double side;
+  private double side;
   
   public double area() {
     return side * side;
@@ -214,9 +214,9 @@ public class Square implements Shape {
 }
 
 public class Rectangle implements Shape {
-  public Point topLeft;
-  public double height;
-  public double width;
+  private Point topLeft;
+  private double height;
+  private double width;
   
   public double area() {
     return height * width;
@@ -224,9 +224,9 @@ public class Rectangle implements Shape {
 }
 
 public class Circle implements Shape {
-  public final double PI = 3.141592653589793;
-  public Point center;
-  public double radius;
+  private final double PI = 3.141592653589793;
+  private Point center;
+  private double radius;
   
   public double area() {
     return PI * radius * radius;
@@ -246,21 +246,27 @@ _어떠한가? 두 조건은 완전히 반대된다는 사실을 이해할 수 �
 
 ## 정리하자면
 
-1. `Block 6-5`의 절차적인 방법과 `Block 6-6`의 다형적인 방법은 상호 보완적인 특징이 있다. (사실 반대다!!)
+1. `Block 6-5`의 절차적인 방법과   
+   `Block 6-6`의 다형적인 방법은  
+   상호보완적인 특징이 있다. (사실 반대다!!)
 
 2. 객체와 자료구조는 근본적으로 양분된다. (아래 명제는 참이다)
 
     1. **자료 구조를 사용하는 <u>절차적인 코드</u>**  
-        - 기존 자료 구조를 변경하지 않으면서 **새 함수를 추가하기 쉽다.** ➡️ 기능 구현에 의한 확장
-        - 새로운 자료 구조를 추가하기 어렵다. ➡️ 새로운 자료구조에 대한 추가 기능 구현
+        - 기존 자료 구조를 변경하지 않으면서 **새 함수를 추가하기 쉽다.**  
+          ➡️ 기능 구현에 의한 확장
+        - 새로운 자료 구조를 추가하기 어렵다.  
+          ➡️ 새로운 자료구조에 대한 추가 기능 구현이 필요
 
     2. **<u>객체 지향 코드</u>**  
-        - 기존 함수를 변경하지 않으면서 **새 클래스를 추가하기 쉽다.** ➡️ 다형성을 통한 확장
-        - 새로운 함수를 추가하기 어렵다. ➡️ 다형성에 대한 강제화로 모든 클래스에 대한 수정
+        - 기존 함수를 변경하지 않으면서 **새 클래스를 추가하기 쉽다.**  
+          ➡️ 다형성을 통한 확장
+        - 새로운 함수를 추가하기 어렵다.  
+          ➡️ 다형성에 대한 강제화로 모든 클래스에 대한 수정이 필요
 
 > 노련한 프로그래머들은  
 > <u>객체 지향 프로그램에서 반드시 "모든 것이 객체다"라는 말은  `미신`</u>이라는 것을 잘 안다.
 
 ---
 
-[Go to Part 2](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part-2)
+[Go to Part 2](./README-part-2.md) / [Read in Wiki](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.2)
