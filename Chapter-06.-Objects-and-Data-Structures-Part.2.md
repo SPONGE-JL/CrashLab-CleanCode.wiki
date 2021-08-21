@@ -12,7 +12,7 @@
 ```
 
 `디미터 법칙`을 좀더 자세히 이야기하면,  
-_"클래스 C의 메서드 f는 다음과 같은 객체의 메서드만 호출해야한다"_는 주장이다.
+_"클래스 `C`의 메서드 `f`는 다음과 같은 객체의 메서드만 호출해야한다"_는 주장이다.
 
 - **클래스 `C`**
   - 클래스 `C`의 다른 메서드 호출 가능
@@ -25,7 +25,7 @@ _"클래스 C의 메서드 f는 다음과 같은 객체의 메서드만 호출�
 
 ## 디미터 법칙을 어기는 예시
 
-클래스 C의 메서드 f를 외부에서 호출하는 경우
+### 클래스 `C`의 메서드 `f`를 외부에서 호출하는 경우
 
 ```javascript
 class Origin {
@@ -44,7 +44,7 @@ console.log(extract("extract"));
 // my inner value concat with 'extract'!!
 ```
 
-- class 내부 arrow function이 아닌 method로 선언해서, 외부 호출 제한
+### class 내부 arrow function이 아닌 method로 선언해서, 외부 호출 제한
 
   ```javascript
   class Origin {
@@ -65,7 +65,7 @@ console.log(extract("extract"));
   // TypeError: Cannot read property 'innerValue' of undefined
   ```
 
-- 참고 : 변수로 할당한 함수를 Object에 담는 경우, 함수는 동작..
+### 참고 : 변수로 할당한 함수를 Object에 담는 경우, 함수는 동작..
 
   ```javascript
   const anonymous = { innerValue: "mutated value", extract };
@@ -108,11 +108,22 @@ String outputDir = scratchDir.getAbsolutePath();
     - **자료구조**라면, 내부 자료구조를 드러내므로 디미터 법칙을 적용받지 않는다.
     - **객체**라면, <u>**내부 자료구조를 숨기지 못했기 때문에, 확실하게** 디미터 법칙을 위반한다.</u>
 
-3. 왜 이런 혼란이 생겼을까? => 조회 함수(`getter`)를 사용하는데서 기인한다.
+3. 왜 이런 혼란이 생겼을까? => <u>조회 함수(`getter`)를 사용하는데서 기인한다.</u>
     - **자료구조가 무조건 함수 없이 공개 변수만 포함한다면, 오해는 없어질 수 있다.**
       ```typescript
-      // 
       const outputDir: string = ctxt.options.scratchDir.absolutePath;
+      /*
+        // ctxt 자료구조
+        {
+          options: {
+            scratchDir: {
+              absolutePath: "outputDir"
+            }
+          }
+        }
+        
+        // 그러나, 과연 이게 의도일까?
+       */
       ```
 
 4. 한편, 프레임워크와 표준(ex. 빈 bean) 차원에서,  
@@ -173,7 +184,9 @@ String outputDir = scratchDir.getAbsolutePath();
 프로그래머가 함수나 타입을 포호할지 공개할지 확신하지 못해서  
 (혹은 무지해서) 어중간하게 내놓은 설계에 불과하다.
 
-> 그래서 구체적으로 어떻게 하라는 걸까...?
+---
+
+# 그렇다면 이런 코드를 구체적으로 어떻게 고쳐야 할까?
 
 ## 구조체 감추기
 
@@ -183,7 +196,7 @@ String outputDir = scratchDir.getAbsolutePath();
 
 > 그렇다면, 디렉토리 경로 정보를 어떻게 얻어야 좋을까?
 
-1. `ctxt`가 Context(맥락)을 포함하는 객체라면 **"뭔가를 하라"**고 말해야한다.
+1. `ctxt`가 Context(맥락)을 포함하는 객체라면 **"뭔가를 하라"**고 말해야한다.  
    속에 들어있는 자료 구조를 드러내서는 안된다.
 
 2. 코드는 절대경로를 구하려고 하고 있는데, 저 경로 정보가 왜 필요할까?  
@@ -213,10 +226,12 @@ String outputDir = scratchDir.getAbsolutePath();
 4. 비교
 
     ```java
-    // Before
-    // String outputDir = ctxt.getOptions().getScratchDir().getAbsolutePath();
+    // 기존
+    String outputDir = ctxt.getOptions().getScratchDir().getAbsolutePath();
+    ```
     
-    // Fail: Detach method chaning
+    ```java
+    // 실패: 메서드 체인을 분리했지만 여전히 자료구조와 객의의 구분이 모호한 잡종구조 상태
     String outFile = outputDir + "/" + className.replace('.', '/') + ".class";
     FileOutputStream fout = new FileOutputStream(outFile);
     BufferedOutputStream bos = new BufferedOutputStream(fout);
@@ -227,7 +242,7 @@ String outputDir = scratchDir.getAbsolutePath();
     ```
     
     ```java
-    // Success: After Refactor
+    // 성공: 구현을 감춘 컨텍스트 객체로
     BufferedOutputStream bos = ctxt.createScratchFileStream(className);
     ```
     
@@ -237,7 +252,7 @@ String outputDir = scratchDir.getAbsolutePath();
 
 5. **따라서 개선된 코드는 디미터 법칙을 위반하지 않는다**.
 
-## 그 외 디미터 법칙을 이용한 좋은 사례
+## 그 외 디미터 법칙을 이용한 예제
 
 - Javascript - [메서드 체인 예시](./#basic-method-chain-example)
   
@@ -300,7 +315,7 @@ String outputDir = scratchDir.getAbsolutePath();
 > 비공개 변수에 조회/설정 함수가 있는 자료구조지만,  
 > 대개 save나 find와 같은 탐색 함수도 제공한다.
 
-즉, 활성 레코드는 데이터베이스 테이블이나 다른 소스에서 자료를 직접 변환한 결과이다.
+<u>즉, 활성 레코드는 데이터베이스 테이블이나 **다른 소스에서** 자료를 직접 변환한 결과이다.</u>
 
 **불행히도** 활성 레코드에 비지니스 규칙 메서드를 추가해서  
 이런 자료 구조를 객체로로 취급하는 개발자가 흔하다. **하지만 이는 바람직하지 않다.**  
@@ -332,4 +347,4 @@ String outputDir = scratchDir.getAbsolutePath();
     - 새로운 동작을 추가하는 유연성이 필요하면, **자료 구조와 절차적인 코드**가 적합하다.
 
 4. 우수한 소프트웨어 개발자는 편견없이 이 사실을 이해하고,  
-    직면한 문제에 최적인 해결책을 선택한다.
+    **직면한 문제에 최적인 해결책을 선택**한다.
