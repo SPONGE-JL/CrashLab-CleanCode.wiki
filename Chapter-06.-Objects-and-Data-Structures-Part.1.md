@@ -269,4 +269,4 @@ _어떠한가? 두 조건은 완전히 반대된다는 사실을 이해할 수 �
 
 ---
 
-[Go to Part 2](./README-part-2.md) / [Read in Wiki](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.2)
+[Go to Part 2](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.2)
