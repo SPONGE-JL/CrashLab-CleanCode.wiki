@@ -90,7 +90,7 @@ public class DeviceController {
 
 ## Try-Catch-Finally 문부터 작성하라
 
-<img width="500" height="360" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/try-catch.png">
+<img width="50%" height="100%" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/try-catch.png">
 
 <br>
 
@@ -174,7 +174,7 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
 
 ### 미확인 예외 vs 확인된 예외
 
-<img width="600" height="360" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/exception.png">
+<img width="70%" height="100%" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/exception.png">
 
 <br>
 
@@ -413,7 +413,7 @@ public void regsiterItem(Item item) {
 - 만약 peristentStore.getItemRegistry()가 **null**을 반환하는 경우.
 - 위쪽 어디선가 NullpointException을 잡을지도 모르지만, 어느쪽이든 좋지 않다.
 
-<img width="1100" height="360" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/nullpointException.png">
+<img width="90%" height="100%" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/nullpointException.png">
 
 #### Solution
 
