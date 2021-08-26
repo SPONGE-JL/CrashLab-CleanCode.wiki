@@ -1,1 +1,481 @@
-🚀 It May be Launched by "___"
+[Read in Wiki](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)
+---
+
+2021.09.04 (SAT) 10:20-12:00 (100mins)  
+🚀 **Lead by. '[YoungMin](https://github.com/ym1085)'**
+
+## 서론
+
+```yaml
+오류 처리는 프로그램에 반드시 필요한 요소 중 하나:
+  - 상당수 코드 기반은 전적으로 "오류 처리 코드"에 "좌우"되기 때문에 "깨끗한 코드"와 연관이 있다.
+  - 여기저기 흩어진 오류 처리 코드 때문에 실제 코드가 하는 일을 파악하기 힘들어진다.
+  - 오류 처리 코드로 인해 프로그램 논리를 이해하기 어려워진다면 깨끗한 코드라 부르기 어렵다.
+```
+
+## 들어가기에 앞서, 그렇다면 오류와 예외란 무엇인가? 🤔
+
+```yaml
+
+```
+
+- TODO
+
+## 오류 코드보다 예외를 사용하라
+
+- 얼마 전까지만 해도 **예외를 지원하지 않는 프로그래밍 언어**가 많았다.
+- 예외를 지원하지 않는 언어는 <u>오류를 처리하고 보고하는 방법이 제한적이다.</u>
+    - `오류 플래그 설정`
+    - `호출자에게 오류 코드 반환`
+
+```java
+// Bad
+public class DeviceController {
+  ...
+  
+  public void sendShutDown() {
+    DeviceHandle handle = getHandle(DEV1); // 디바이스 상태를 점검 
+    
+    if (handle != DeviceHand.INVALID) {
+      retrieveDeviceRecord(handle); // 레코드 필드에 디바이스 상태를 저장한다
+      
+      if (record.getStatus() == DEVICE_SUSPENDED) { // 디바이스가 일시정지가 아니면 종료
+        pauseDevice(handle);
+        clearDeviceWorkQueue(handle);
+        closeDevice(handle);
+      } else {
+        logger.log("Device suspended. Unable to shut down");
+      }
+    } else {
+      logger.log("Invalid handle for: " + DEV1.toString());
+    }
+  }
+}
+```
+
+- 위와 같은 방법을 함수를 호출한 즉시 오류를 확인해야 하기에, 호출자 코드가 복잡해진다.
+- **오류가 발생하면 예외를 던지는 편이 낫다.**
+    - 호출자 코드가 깔끔해진다.
+    - 🚀 <u>**코드의 논리 영역**와 **오류 처리 코드**를 분리할 수 있다.</u>
+
+```java
+// Good
+public class DeviceController {
+  ...
+  
+  public void sendShutDown() {
+    try {
+      tryToShutDown(); // 간결해진 호출문
+    } catch (DeviceShutDownError e) {
+      logger.log(e);
+    }
+  }
+
+  private void tryToShutDown() throws DeviceShutDownError {
+    DeviceHandle handle = getHandle(DEV1);
+    DeviceRecord record = retrieveDeviceRecord(handle);
+    
+    pauseDevice(handle);
+    clearDeviceWorkQueue(handle);
+    closeDevice(handle);
+  }
+}
+```
+
+- 위 코드를 보면 앞서 **뒤섞였던 개념을 분리 하였다**.
+    - 디바이스의 상태를 파악하여 저장 후 종료하는 알고리즘.
+    - 오류를 처리하는 알고리즘.
+
+### 기대 효과
+
+> 각 개념을 **독립적**으로 살펴보고 이해할 수 있다.  
+> **코드의 품질**과 **가독성**이 높아졌다.
+
+## Try-Catch-Finally 문부터 작성하라
+
+<img width="430" height="360" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/try-catch.png">
+
+<br>
+
+<figcaption>참고 : https://www.loginworks.com/blogs/exception-throw-handle-c/</figcaption> 
+
+```yaml
+try 블록?:
+  - 예외가 발생할 것 같은 코드를 짤 때는 try-catch-finally 문으로 시작하는 편이 낫다.
+  - try 블록에 들어간 코드 실행 시, "어느 시점에서든 실행 중단 후 catch 블록으로 넘어갈 수 있다".
+  - try 블록에서 무슨 일이 생기든 catch 블록은 프로그램 상태를 "일관성 있게 유지"해야 한다.
+```
+
+- 즉, **try-catch-finally 구문**을 선언함으로써 **<u>무슨 일이 생기든 호출자가 기대하는 상태 정의가 가능해진다.</u>**
+
+### TDD(Test-Driven-Development) 방식으로 구현
+
+#### Step I - 단위 테스트 생성
+
+```java
+// 단위 테스트를 위해 @Test 어노테이션 사용
+@Test(expected = StorageException.class)
+public void retrieveSectionShouldThrowOnInvalidFileName() {
+  sectionStore.retrieveSection("invalid - file");
+}
+
+public List<RecordedGrip> retrieveSection(String sectionName) {
+  // 예외 발생을 위해 해당 라인에서의 어떤 제스처가 필요함
+  return new ArrayList<RecordedGrip>();  
+}
+```
+
+- `위 코드는 파일이 없으면 예외를 던지는지 알아보는 단위 테스트를 구현한 코드다.`
+- **예외를 발생**시켜야 하는데, **예외가 발생되지 않아 단위 테스트에 실패**한다.
+
+#### Step II - 파일에 직접 접근
+
+```java
+public List<RecordedGrip> retrieveSection(String sectionName) { 
+  try {
+    FileInputStream fis = new FileInputStream(sectionName);
+  } catch (Exception e) {
+    throw new StorageException("retrieval error = ", e);  
+  }
+  
+  return new ArrayList<RecordedGrip>();
+}
+```
+
+- 파일을 직접 읽어들이는 코드를 작성해 보았다.
+- **파일을 읽는 과정에서 예외가 발생**하게 되면 **<u>해당 예외를 호출자에게 반환하게 되고 단위 테스트 성공하게 된다.</u>**
+
+#### Step III - 예외 처리 영역 리팩토리
+
+```java
+public List<RecordedGrip> retrieveSection(String sectionName) { 
+  try {
+    FileInputStream fis = new FileInputStream(sectionName);
+
+    // 비즈니스 로직 영역
+    // ..
+    // ..    
+    // end    
+    
+    fis.close();
+  } catch (FileNotFoundException e) {
+    throw new StorageException("retrieval error = ", e);  
+  }
+  
+  return new ArrayList<RecordedGrip>();
+}
+```
+
+- catch 블록에서의 기존 예외 유형(**Exception e**)을 좁혀 리팩토리하는 과정을 거친다.
+- 자바에서는 `TODO~~~ Exception - 하위 예외들이 어쩌구 저쩌구`
+
+## 미확인 예외를 사용하라
+
+> 여러 해 동안 프로그래머들은 **확인된 예외**의 장단점을 놓고 논쟁을 벌여왔다.  
+> 자바 첫 버전이 **확인된 예외**를 선보였던 당시는 확인된 예외(Checked Exception)가 멋진 아이디어로 여겨졌다.   
+> <u>하지만 **안정적인 소프트웨어를 제작하는 요소로 확인된 예외**는 반드시 필요하지 않다는 사실이 분명해졌다.</u>
+
+### 미확인 예외 vs 확인된 예외
+
+<img width="430" height="360" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/exception.png">
+
+<br>
+
+<figcaption>참고 : https://zzang9ha.tistory.com/335</figcaption>
+
+| | Checked Exception | Unchecked Exception|
+|---|---|---|
+|처리 여부|**`반드시 예외 처리를 해야함`**|명시적인 처리를 강제하지 않음|
+|확인 시점|컴파일 단계(Compile)|실행 단계(Runtime)|
+|예외 발생시 트랜잭션 처리|Roll-back 하지 않음|Roll-back 함|
+|대표 예외 종류|Runtime Exception 을 제외한 모든 예외|Runtime Exception 하위 예외|
+
+### Checked Exception
+
+- 위에서 설명하였지만 Checked Exception은 확인된 예외로 **컴파일 시점**에 확인되는 예외를 말한다.
+- **확인된 예외**는 [OCP 원칙](https://steady-coding.tistory.com/378) 을 위반한다.
+    - <u>메서드에서 확인된 예외를 던졌는데 catch 블록이 세 단계 위에 있다면, **그 사이 메서드 모두가 선언부에 해당 예외를 정의해야 한다**.</u>
+    - 즉, **하위 단계에서 코드를 변경**하면 **상위 단계 메서드 선언부**를 전부 고쳐야 한다는 말이다.
+- **모듈과 관련된 코드가 바뀌지 않아도**, **선언부가 변경**되었기에 **다시 빌드 후 배포** 해야한다.
+
+#### Step I - OCP 위반?
+
+```java
+class HandleCheckedException {
+
+  public void catchFileInputException() {
+    try {
+      test01();
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
+
+  public void test01() throws IOException {
+    test02();
+  }
+
+  public void test02() throws IOException {
+    test03();
+  }
+
+  public void test03() throws IOException {
+    FileInputStream fst = new FileInputStream(new File("/Users/youngminkim/Desktop/Images/naver2.png"));
+    FileOutputStream fos = null;
+    int cnt = 0;
+
+    while ((cnt = fst.read()) != -1) {
+      System.out.println("cnt = " + cnt);
+      break;
+    }
+
+    fst.close();
+  }
+}
+
+public class CheckException {
+  
+  public static void main(String[] args) {
+    HandleCheckedException h = new HandleCheckedException();
+    h.catchFileInputException(); // call method
+  }
+}
+```
+
+- 위 코드를 보면 **main 메서드 내에서 객체를 생성한 후 파일을 읽어들이는 로직을 작성**하였다.
+- main -> catchFileInputException -> test01() -> test02() -> test03()
+    - test03() throws IOException 은 test02() 메서드가 받게 된다.
+    - test02() 메서드는 해당 예외를 try ~ catch로 처리하거나, 상위 메서드(자신을 호출한 메서드)에 넘겨야한다.
+- 이러한 특징으로 인해 최하단(**마지막 호출된 메서드**)부터 최상단(**최초로 다른 메서드를 호출한 메서드**)까지 연쇄 작용이 일어난다.
+
+## 예외에 의미를 제공하라
+
+> **예외를 던질 때는 전후상황을 덧붙인다**. 그러면 오류가 발생한 **원인**과 **위치**를 찾기가 쉽다. 👍
+
+### 전후 상황을 덧붙인다? 🤔
+
+- 오류 메시지에 **정보**를 담아 예외와 함께 던진다.
+- **실패한 연산 이름**과 **실패 유형**도 언급한다.
+- <u>애플리케이션이 **로깅 기능**을 사용한다면 catch 블록에서 오류를 기록하도록 **충분한 정보**를 넘겨준다.</u>
+
+#### Step I - Java & Javascript
+
+```java
+try {
+    process(url);
+} catch (IOException e) {
+    log.debug("Fail to call API = " + url, e);
+}
+```
+````javascript
+try {
+  
+} catch (IOException e) {
+  
+}
+````
+
+- process(url) 호출 실패 시, `실패 메시지`와 `실패 정보`를 남긴다
+
+## 호출자를 고려해 <u>예외 클래스를 정의</u>하라
+
+```yaml
+오류를 분류하는 방법?:
+  - 오류를 분류하는 방법은 수없이 많고, 오류가 발생한 위치를 통해 분류가 가능하다.   
+  - 즉, 오류가 발생한 "컴포넌트", "유형"으로 오류를 분류 할 수 있다.
+  - 애플리케이션에서 오류를 정의할 때 "가장 중요한 관심사는 오류를 잡아내는 방법"이다.   
+```
+
+### Exception Class?
+
+- **Exception Class**(예외 클래스)를 만들 때 가장 중요한것은 **어떤 방식으로 예외를 잡을까**이다.
+- [써드파티 라이브러리]()를 사용하는 경우 그것들을 Wrapping 함으로써 라이브러리 교체 등의 변경이 있는 경우 대응이 쉬워진다.
+- 호출부에서는 하나의 Exception 만 처리하고 예외 클래스를 만들어 throws 하는 형태로 사용해보자.
+
+```java
+// Bad
+public class ConnectACMEPortAPI {
+  
+  public static void main(String[] args) {
+    ACMEPort port = new ACMEPort(12);
+
+    try {
+      port.open(); 
+    } catch (DeviceResponseException e) {
+      reportPortError(e);
+      logger.log("Device response exception = ", e);
+    } catch (ATM1212UnlockedException e) {
+      reportPortError(e);
+      logger.log("Unlock exception = ", e);
+    } catch (GMXError e) {
+      reportPortError(e);
+      logger.log("Device response exception = ", e);
+    } finally {
+      ...
+    }
+  }
+}
+```
+
+- 위 코드를 보면 외부 라이브러리(**API**)가 던지는 **예외**를 다 처리하는 구문이다.
+- 위 같이 **예외 처리**를 하게 되면 **외부 라이브러리의 API에 종속적인 상태**가 되고 **코드의 중복**이 반복된다.
+- 또한 **에러마다 기능을 추가**해야 한다면 코드가 더욱 더 길어질 것이다.
+
+```java
+// Good
+// Wrapper Class(Exception Class)로 감싸서 처리
+class LocalPort {
+  private ACMEPort innerPort; // obj
+  
+  public LocalPort(int portNumber) {
+    this.innerPort = portNumber;
+  }
+  
+  public void open() {
+    try {
+      innerPort.open();
+    } catch (DeviceResponseException e) {
+      throw new PortDeviceFailure(e);
+    } catch (ATM1212UnlockedException e) {
+      throw new PortDeviceFailure(e);
+    } catch (GMXError e) {
+      throw new PortDeviceFailure(e);
+    }
+  }
+  ...
+}
+
+public class ConnectACMEPortAPI {
+
+  public static void main(String[] args) {
+    LocalPort port = new LocalPort(12);
+
+    try {
+      port.open();
+    } catch (PortDeviceFailedException e) {
+      reportPortError(e);
+      logger.log(e.getMessage(), e);
+    } finally {
+      ...
+    }
+  }
+}
+```
+
+- 실제로 **외부 API**를 사용할 때는 **감싸기 기법이 최선**이다.
+- `외부 API`를 클래스로 감싸면 아래와 같은 `장점`이 생긴다.
+    - 에러 처리 로직이 간결해진다. **`TODO`** => 추가 설명
+    - <u>**외부 라이브러리**와 **프로그램** 사이의 **의존성이 크게 줄어든다.</u>**
+    - 추후 다른 라이브러리로 갈아타도 비용이 적다.
+    - Wrapper Class에서 외부 API를 호출하는 대신, 테스트 코드를 넣어주는 방법으로 테스트가 용이해진다.
+
+> 혼히 예외 클래스가 하나만 있어도 충분한 코드가 많다.   
+> 예외 클래스에 포함된 정보로 오류를 구분해도 괜찮은 경우가 그렇다.   
+> 위 같은 이유로, **<u>한 예외는 잡아내고 다른 예외는 무시해도 괜찮은 경우 여러 예외 클래스 사용을 지향하자.</u>**
+
+## 정상 흐름을 정의하라
+
+- TODO 
+
+## null을 반환하지 마라
+
+> 오류 처리를 논하는 장이면 **우리가 흔히 저지르는 바람에 오류를 유발하는 행위**도 언급해야 한다 생각한다.
+
+### null을 반환하는 습관
+
+- 한줄 건너 하나씩 **null을 확인하는 코드로 가득한 애플리케이션**을 지금까지 수도없이 봤다.
+
+```java
+// Bad
+public void regsiterItem(Item item) {
+  if (item != null) {
+    ItemRegistry registry = peristentStore.getItemRegistry(); // null or data
+    
+    if (registry != null) {
+      Item existing = registry.getItem(item.getId()); // null or data
+      
+      if (existing.getBillingPeriod().hasReatailOwner()) {
+        existing.register(item);
+      }  
+    }
+  }
+}
+```
+
+- 이런 코드를 기반으로 코드를 짜왔다면 무엇이 문제인지 무엇이 나쁜지 모를수도 있다.
+- 일단 위 코드는 **나쁜 코드다!**
+- `왜 나쁜 코드인가?` 🤷
+    - <u>null을 반환하는 코드는 **일거리를 늘릴뿐만 아니라 호출자에게 문제를 떠넘긴다. 좋지 못한 코딩 습관.**</u>
+    - 누구 하나라도 null 확인을 빼먹는다면 애플리케이션이 통제 불능에 빠질지 모른다.
+    - null을 리턴하고 싶은 생각이 들면 `특수 사례 객체`를 리턴하라. ex) `Collections.emptyList()`
+
+#### Problem
+
+- **null 확인이 누락된 문제**이지만, **<u>더 큰 문제는 null 확인이 너무 많다는게 더욱 더 문제다.</u>**
+- 둘째 행에 null 확인이 빠진 부분.
+- 만약 peristentStore.getItemRegistry()가 **null**을 반환하는 경우.
+- 위쪽 어디선가 NullpointException을 잡을지도 모르지만, 어느쪽이든 좋지 않다.
+
+<img width="430" height="360" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/nullpointException.png">
+
+#### Solution
+
+- `예외를 던진다`
+- `특수 사례 객체를 반환한다`
+
+#### Step I - 특수 사례 객체 예제
+
+```java
+// Bad
+int totalPay = 0;
+List<Employee> employees = getEmployees();
+
+if (employees != null) {
+  for (Employee employee : employees) {
+      totalPay += employee.getPay();
+  }
+}
+```
+````java
+// Good
+int totalPay = 0;
+List<Employee> employees = getEmployees();
+
+for (Employee employee : employees) {
+  totalPay += employee.getPay();
+}
+
+public List<Employee> getEmployees() {
+  if ( .. if no staff ..) {
+    return Collections.emptyList(); // 특수 사례 객체 - 빈 List 객체를 반환  
+  }  
+}
+````
+- getEmployees()는 null도 반환 한다. 하지만 굳이 null을 반환할 필요가 있는가?
+- getEmployees()를 조금 수정하여 특수 사례 객체 (Collections.emptyList()) 를 반환한다.
+
+#### Step II - 널 오브젝트 패턴 활용 (개개인의 의견 공유)
+
+```java
+// Before
+
+```
+````java
+// After
+
+````
+
+## null을 전달하지 마라
+
+- TODO 
+
+
+## 결론
+
+- TODO
+
+**참고하면 좋을 자료**
+
+- [참고하면 좋은 Exception 처리 방법](https://www.slipp.net/questions/350)
+- [널 으브젝트 패턴 (Null Object Pattern)](https://johngrib.github.io/wiki/null-object-pattern/)
+- [백기선님 스타디 - 예외 처리](https://blog.baesangwoo.dev/posts/java-livestudy-9week/)
