@@ -90,7 +90,7 @@ public class DeviceController {
 
 ## Try-Catch-Finally 문부터 작성하라
 
-<img width="50%" height="100%" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/try-catch.png">
+<img width="55%" height="100%" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/try-catch.png">
 
 <br>
 
