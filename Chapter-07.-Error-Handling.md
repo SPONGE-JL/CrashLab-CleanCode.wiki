@@ -13,9 +13,13 @@
   - 오류 처리 코드로 인해 프로그램 논리를 이해하기 어려워진다면 깨끗한 코드라 부르기 어렵다.
 ```
 
-## 오류와 예외? 🤔
+## 오류(Error)와 예외(Exception)
 
-> **오류**와 **예외**란 무엇이고 어떤 **차이점**이 있는가?
+```yaml
+들어가기에 앞서 오류와 예외에 대해 간략히 알아보자: 
+  - 오류 그리고 예외란 무엇인가?
+  - 오류와 예외는 어떤 차이가 있는가? 
+```
 
 ### 오류(Error)
 
@@ -27,29 +31,29 @@
 - **예외**란 **개발자가 구현한 로직에서 발생한 실수** 혹은 **사용자의 행동**에 의해 발생.
 - 오류와 달리 **개발자가 미리 예측하여 방지할 수 있기에 상황에 맞는 예외처리**(Exception Handle)를 해야한다.
 
-### 정리
-
-> 1. **오류**는 시스템에 비정상적인 상황이 생겨 프로세스가 종료 되어야 하는 상황.
-> 2. **예외**는 개발자의 로직이나 사용자의 행동에 의해 발생, 미리 예측이 가능하여 상황에 맞는 예외처리 구현.
-
 ## 오류 코드보다 예외를 사용하라
 
-- 얼마 전까지만 해도 **예외를 지원하지 않는 프로그래밍 언어**가 많았다.
-- 예외를 지원하지 않는 언어는 <u>오류를 처리하고 보고하는 방법이 제한적이다.</u>
-    - `오류 플래그 설정`
-    - `호출자에게 오류 코드 반환`
+```yaml
+왜 오류 코드보다 예외 사용을 지향해야 하는가?:
+  - 얼마 전까지만 해도 예외를 지원하지 않는 프로그래밍 언어가 많았다.
+  - 예외를 지원하지 않는 언어는 "오류를 처리하고 보고하는 방법이 제한적이다."
+    - 오류 플래그 설정
+    - 호출자에게 오류 코드 반환
+```
+
+### Step I - 논리와 오류 처리 코드가 뒤섞임 
 
 ```java
 // Bad
 public class DeviceController {
   ...
-  
+
   public void sendShutDown() {
     DeviceHandle handle = getHandle(DEV1); // 디바이스 상태를 점검 
-    
+
     if (handle != DeviceHand.INVALID) {
       retrieveDeviceRecord(handle); // 레코드 필드에 디바이스 상태를 저장한다
-      
+
       if (record.getStatus() == DEVICE_SUSPENDED) { // 디바이스가 일시정지가 아니면 종료
         pauseDevice(handle);
         clearDeviceWorkQueue(handle);
@@ -67,13 +71,15 @@ public class DeviceController {
 - 위와 같은 방법은 함수를 호출한 즉시 오류를 확인해야 하기에, 호출자 코드가 복잡해진다.
 - **오류가 발생하면 예외를 던지는 편이 낫다.**
     - 호출자 코드가 깔끔해진다.
-    - <u>**코드의 논리 영역**와 **오류 처리 코드**를 분리할 수 있다.</u>🌟
+    - <u>**코드의 논리 영역**와 **오류 처리 코드**를 분리할 수 있다.</u>
+
+### Step II - 논리와 오류 처리 코드를 분리
 
 ```java
 // Good
 public class DeviceController {
   ...
-  
+
   public void sendShutDown() {
     try {
       tryToShutDown(); // 간결해진 호출문
@@ -85,7 +91,7 @@ public class DeviceController {
   private void tryToShutDown() throws DeviceShutDownError {
     DeviceHandle handle = getHandle(DEV1);
     DeviceRecord record = retrieveDeviceRecord(handle);
-    
+
     pauseDevice(handle);
     clearDeviceWorkQueue(handle);
     closeDevice(handle);
@@ -106,10 +112,8 @@ public class DeviceController {
 
 ![](./images/try-catch.png)
 
-<figcaption>참고 : https://www.loginworks.com/blogs/exception-throw-handle-c/</figcaption> 
-
 ```yaml
-try 블록?:
+Try-Catch-Finally?:
   - 예외가 발생할 것 같은 코드를 짤 때는 try-catch-finally 문으로 시작하는 편이 낫다.
   - try 블록에 들어간 코드 실행 시, "어느 시점에서든 실행 중단 후 catch 블록으로 넘어갈 수 있다".
   - try 블록에서 무슨 일이 생기든 catch 블록은 프로그램 상태를 "일관성 있게 유지"해야 한다.
@@ -124,13 +128,13 @@ try 블록?:
 ```java
 // 단위 테스트를 위해 @Test 어노테이션 사용
 @Test(expected = StorageException.class)
-public void retrieveSectionShouldThrowOnInvalidFileName() {
+public void retrieveSectionShouldThrowOnInvalidFileName(){
   sectionStore.retrieveSection("invalid - file");
 }
 
-public List<RecordedGrip> retrieveSection(String sectionName) {
+public List<RecordedGrip> retrieveSection(String sectionName){
   // 예외 발생을 위해 해당 라인에서의 어떤 제스처가 필요함
-  return new ArrayList<RecordedGrip>();  
+  return new ArrayList<RecordedGrip>();              
 }
 ```
 
@@ -140,13 +144,13 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
 ### Step II - 파일에 직접 접근
 
 ```java
-public List<RecordedGrip> retrieveSection(String sectionName) { 
-  try {
-    FileInputStream fis = new FileInputStream(sectionName);
-  } catch (Exception e) {
-    throw new StorageException("retrieval error = ", e);  
+public List<RecordedGrip> retrieveSection(String sectionName){
+  try{
+    FileInputStream fis=new FileInputStream(sectionName);
+  }catch(Exception e){
+    throw new StorageException("retrieval error = ",e);
   }
-  
+    
   return new ArrayList<RecordedGrip>();
 }
 ```
@@ -157,37 +161,38 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
 ### Step III - 예외 처리 영역 리팩토리
 
 ```java
-public List<RecordedGrip> retrieveSection(String sectionName) { 
-  try {
-    FileInputStream fis = new FileInputStream(sectionName);
+public List<RecordedGrip> retrieveSection(String sectionName){
+    try{
+      FileInputStream fis=new FileInputStream(sectionName);
 
-    // 비즈니스 로직 영역
-    // ..
-    // ..    
-    // end    
+      // 비즈니스 로직 영역
+      // ..
+      // ..    
+      // end
+        
+      fis.close();
+    } catch (FileNotFoundException e) {
+      throw new StorageException("retrieval error = ",e);
+    }
     
-    fis.close();
-  } catch (FileNotFoundException e) {
-    throw new StorageException("retrieval error = ", e);  
-  }
-  
-  return new ArrayList<RecordedGrip>();
-}
+    return new ArrayList<RecordedGrip>();
+    }
 ```
 
 - catch 블록에서의 기존 예외 유형(**Exception e**)을 좁혀 리팩토리하는 과정을 거친다.
 
 ## 미확인 예외를 사용하라
 
-> 여러 해 동안 프로그래머들은 **확인된 예외**의 장단점을 놓고 논쟁을 벌여왔다.   
-> 자바 첫 버전이 **확인된 예외**를 선보였던 당시는 확인된 예외(Checked Exception)가 멋진 아이디어로 여겨졌다.   
-> <u>하지만 **안정적인 소프트웨어를 제작하는 요소로 확인된 예외**는 반드시 필요하지 않다는 사실이 분명해졌다.</u>
+```yaml
+확인된 예외를 왜 사용해야 하는가?:
+  - 여러 해 동안 프로그래머들은 "확인된 예외"의 장단점을 놓고 논쟁을 벌여왔다.
+  - 자바 첫 버전이 확인된 예외를 선보였던 당시는 확인된 예외가 상당히 "멋진 아이디어"로 여겨졌다.
+  - 하지만 안정적인 소프트웨어를 제작하는 요소로 확인된 예외는 반드시 필요하지 않다는 사실이 분명해졌다.
+```
 
 ### 미확인 예외 vs 확인된 예외
 
 ![](./images/exception.png)
-
-<figcaption>참고 : https://zzang9ha.tistory.com/335</figcaption>
 
 | | Checked Exception | Unchecked Exception|
 |---|---|---|
@@ -226,7 +231,8 @@ class HandleCheckedException {
   }
 
   public void test03() throws IOException {
-    FileInputStream fst = new FileInputStream(new File("/Users/youngminkim/Desktop/Images/naver2.png"));
+    FileInputStream fst = new FileInputStream(
+        new File("/Users/youngminkim/Desktop/Images/naver2.png"));
     FileOutputStream fos = null;
     int cnt = 0;
 
@@ -240,7 +246,7 @@ class HandleCheckedException {
 }
 
 public class CheckException {
-  
+
   public static void main(String[] args) {
     HandleCheckedException h = new HandleCheckedException();
     h.catchFileInputException(); // call method
@@ -256,21 +262,22 @@ public class CheckException {
 
 ## 예외에 의미를 제공하라
 
-> **예외를 던질 때는 전후상황을 덧붙인다**. 그러면 오류가 발생한 **원인**과 **위치**를 찾기가 쉽다.
+```yaml
+예외에 의미를 제공하여 의미를 더욱 더 확실히 한다:
+  - 예외를 던질 때는 "전후 상황"을 덧붙인다. 그러면 오류가 발생한 "원인"과 "위치"를 찾기가 쉽다.
+```
 
-### 전후 상황을 덧붙인다?
-
-- 오류 메시지에 **정보**를 담아 예외와 함께 던진다.
+- **오류 메시지**에 **정보**를 담아 예외와 함께 던진다.
 - **실패한 연산 이름**과 **실패 유형**도 언급한다.
-- <u>애플리케이션이 **로깅 기능**을 사용한다면 catch 블록에서 오류를 기록하도록 **충분한 정보**를 넘겨준다.</u>
+- **애플리케이션이 로깅 기능**을 사용 한다면 catch 블록에서 오류를 기록하도록 **충분한 정보**를 넘겨준다.
 
 ### Step I - 예외 발생 시 로그 작성
 
 ```java
-try {
-    process(url);
-} catch (IOException e) {
-    log.debug("Fail to call API = " + url, e);
+try{
+  process(url);
+}catch(IOException e){
+  log.debug("Fail to call API = "+url,e);
 }
 ```
 
@@ -280,7 +287,7 @@ try {
 
 ```yaml
 오류를 분류하는 방법?:
-  - 오류를 분류하는 방법은 수 없이 많고, 오류가 발생한 위치를 통해 분류가 가능하다.   
+  - 오류를 분류하는 방법은 수 없이 많고, 오류가 발생한 위치를 통해 분류가 가능하다.
   - 즉, 오류가 발생한 "컴포넌트", "유형"으로 오류를 분류 할 수 있다.
   - 애플리케이션에서 오류를 정의할 때 "가장 중요한 관심사는 오류를 잡아내는 방법"이다.   
 ```
@@ -294,12 +301,12 @@ try {
 ```java
 // Bad
 public class ConnectACMEPortAPI {
-  
+
   public static void main(String[] args) {
     ACMEPort port = new ACMEPort(12);
 
     try {
-      port.open(); 
+      port.open();
     } catch (DeviceResponseException e) {
       reportPortError(e);
       logger.log("Device response exception = ", e);
@@ -324,12 +331,13 @@ public class ConnectACMEPortAPI {
 // Good
 // Wrapper Class(Exception Class)로 감싸서 처리
 class LocalPort {
+
   private ACMEPort innerPort; // obj
-  
+
   public LocalPort(int portNumber) {
     this.innerPort = portNumber;
   }
-  
+
   public void open() {
     try {
       innerPort.open();
@@ -376,35 +384,46 @@ public class ConnectACMEPortAPI {
 
 ## 정상 흐름을 정의하라
 
+```yaml
+TODO:
+  - TODO1
+  - TODO2
+```
+
 ```java
 // Bad
 try {
-  MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
-  m_total += expenses.getTotal();
-} catch (MealExpensesNotFound e) {
-  m_total += getMealPerDiem();
+  MealExpenses expenses=expensesReportDAO.getMeals(employee.getID());
+  m_total+=expenses.getTotal();
+} catch(MealExpensesNotFound e) {
+  m_total+=getMealPerDiem();
 }
 ```
+
 ```java
 // Good
-MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
-m_total += expenses.getTotal();
+MealExpenses expenses=expensesReportDAO.getMeals(employee.getID());
+m_total+=expenses.getTotal();
 ...
 
 public class PerDiemMealExpenses implements MealExpenses {
-  public int getTotal() { 
+  public int getTotal() {
     // 기본값으로 일일 기본 식비를 반환한다. 
   }
 }
 ```
 
 - 두 번째 코드를 **특수 사례 패턴**(Special Case Pattern)이라고 부른다.
-  - **클래스**나 **객체**를 조작하여 **특수 사례**를 처리하는 방식.
-  - 클래스나 객체가 예외적인 상황을 **캡슐화**하여 처리하기 때문에, **<u>클라이언트 코드가 예외적인 상황을 처리할 필요가 없어진다.</u>**
+    - **클래스**나 **객체**를 조작하여 **특수 사례**를 처리하는 방식.
+    - 클래스나 객체가 예외적인 상황을 **캡슐화**하여 처리하기 때문에, **<u>클라이언트 코드가 예외적인 상황을 처리할 필요가 없어진다.</u>**
 
 ## null을 반환하지 마라
 
-> 오류 처리를 논하는 장이면 **우리가 흔히 저지르는 바람에 오류를 유발하는 행위**도 언급해야 한다 생각한다.
+````yaml
+무의식적으로 할 수 있는 null 반환:  
+  - 오류 처리를 논하는 장이기에, 우리가 흔히 저지르는 바람에 오류를 유발하는 "행위"도 언급해야 한다 생각한다.
+  - 애플리케이션 구축 과정에서 우리가 무의식적으로 null을 반환하는 시스템을 구현하는 것을 의미.  
+````
 
 ### null을 반환하는 습관
 
@@ -413,15 +432,15 @@ public class PerDiemMealExpenses implements MealExpenses {
 ```java
 // Bad
 public void regsiterItem(Item item) {
-  if (item != null) {
-    ItemRegistry registry = peristentStore.getItemRegistry(); // null or data
-    
-    if (registry != null) {
-      Item existing = registry.getItem(item.getId()); // null or data
-      
-      if (existing.getBillingPeriod().hasReatailOwner()) {
-        existing.register(item);
-      }  
+  if (item!=null) {
+    ItemRegistry registry=peristentStore.getItemRegistry(); // null or data
+
+    if (registry!=null) {
+      Item existing=registry.getItem(item.getId()); // null or data
+
+        if (existing.getBillingPeriod().hasReatailOwner()) {
+          existing.register(item);
+        }
     }
   }
 }
@@ -432,10 +451,10 @@ public void regsiterItem(Item item) {
 - `왜 나쁜 코드인가?`
     - <u>null을 반환하는 코드는 **일거리를 늘릴뿐만 아니라 호출자에게 문제를 떠넘긴다. 좋지 못한 코딩 습관.**</u>
     - 누구 하나라도 null 확인을 빼먹는다면 애플리케이션이 통제 불능에 빠질지 모른다.
-    - null을 리턴하고 싶은 생각이 들면 `특수 사례 객체`를 리턴하라. 
+    - null을 리턴하고 싶은 생각이 들면 `특수 사례 객체`를 리턴하라.
     - ex) `Collections.emptyList()`
 
-### Problem
+### 문제점
 
 - **null 확인이 누락된 문제**이지만, **<u>더 큰 문제는 null 확인이 너무 많다는게 더욱 더 문제다.</u>**
 - 둘째 행에 null 확인이 빠진 부분.
@@ -444,7 +463,7 @@ public void regsiterItem(Item item) {
 
 ![](./images/nullpointException.png)
 
-### Solution
+### 해결책
 
 - `예외를 던진다`
 - `특수 사례 객체를 반환한다`
@@ -453,30 +472,32 @@ public void regsiterItem(Item item) {
 
 ```java
 // Bad
-int totalPay = 0;
-List<Employee> employees = getEmployees();
+int totalPay=0;
+List<Employee> employees=getEmployees();
 
-if (employees != null) {
-  for (Employee employee : employees) {
-      totalPay += employee.getPay();
+if (employees!=null) {
+  for(Employee employee:employees){
+    totalPay+=employee.getPay();
   }
 }
 ```
+
 ````java
 // Good
-int totalPay = 0;
-List<Employee> employees = getEmployees();
+int totalPay=0;
+List<Employee> employees=getEmployees();
 
-for (Employee employee : employees) {
-  totalPay += employee.getPay();
+for (Employee employee:employees) {
+  totalPay+=employee.getPay();
 }
 
 public List<Employee> getEmployees() {
-  if ( .. if no staff ..) {
+  if (..if no staff..) {
     return Collections.emptyList(); // 특수 사례 객체 - 빈 List 객체를 반환  
-  }  
+  }
 }
 ````
+
 - getEmployees()는 null도 반환 한다. 하지만 굳이 null을 반환할 필요가 있는가?
 - getEmployees()를 조금 수정하여 특수 사례 객체 (Collections.emptyList()) 를 반환한다.
 
@@ -486,6 +507,7 @@ public List<Employee> getEmployees() {
 // Before
 
 ```
+
 ````java
 // After
 
@@ -493,25 +515,29 @@ public List<Employee> getEmployees() {
 
 ## null을 전달하지 마라
 
-- **<u>메서드에서 null을 반환하는 방식도 나쁘지만 메서드로 null을 전달하는 방식은 더 나쁘다.</u>**
-- 즉, 정상적인 인수로 null을 기대하는 API가 아니라면 메서드로 null을 전달하는 코드는 최대한 피한다.
+```yaml
+인수로 null을 전달하지 마라:
+  - 메서드에서 null을 반환하는 방식도 나쁘지만, 메서드로 null을 전달하는 방식은 더 나쁘다.
+  - 즉, 정상적인 인수로 null을 기대하는 API가 아니라면 메서드로 null을 전달하는 코드는 최대한 피한다.
+```
 
 ### Step I - 두 지점 사이의 거리 계산 : 기본
 
 ```java
 // Basic
 public class MetricsCalculator {
-  
+
   public double xProjection(Point p1, Point p2) {
     return (p2.x - p1.x) * 1.5;
   }
   ...
 }
 ```
+
 ```java
-public static void main(String[] args) {
-  MetricsCalculator calculator = new MetricsCalculator(); // Create Object 
-  calculator.xProjection(null, new Point(12, 13)); // Call function xProjection
+public static void main(String[]args) {
+  MetricsCalculator calculator=new MetricsCalculator(); // Create Object
+  calculator.xProjection(null,new Point(12,13)); // Call function xProjection
 }
 ```
 
@@ -523,13 +549,14 @@ public static void main(String[] args) {
 ```java
 // Handle Exception
 public class MetricsCalculator {
-  
+
   public double xProjection(Point p1, Point p2) {
-    
+
     if (p1 == null || p2 == null) {
-      throw InvalidArgumentException("Invalid argument for MetricsCalculator.xProjection"); // Throw Current Exception
+      throw InvalidArgumentException(
+          "Invalid argument for MetricsCalculator.xProjection"); // Throw Current Exception
     }
-    
+
     return (p2.x - p1.x) * 1.5;
   }
   ...
@@ -545,11 +572,11 @@ public class MetricsCalculator {
 // Use Assert 
 public class MetricsCalculator {
 
-public double xProjection(Point p1, Point p2) {
+  public double xProjection(Point p1, Point p2) {
     assert p1 != null : "p1 should not be null";
     assert p2 != null : "p2 should not be null";
     return (p2.x - p1.x) * 1.5;
-}
+  }
 ...
 }
 ```
@@ -565,7 +592,7 @@ public class AssertTest {
     Scanner sc = new Scanner(System.in);
     int num1 = sc.nextInt();
     int num2 = sc.nextInt();
-    
+
     System.out.println("result = " + calculator(num1, num2)); // 결과 출력
   }
 
@@ -586,8 +613,8 @@ public class AssertTest {
 
 - 깨끗한 코드는 가독성이 높아야하며 안정성 역시 높아야 한다.
 - **<u>오류 처리를 프로그램 논리와 분리.</u>** 🌟
-  - 독자적인 사안으로 고려하면 안정성이 높고 가독성이 좋은 코드 작성이 가능하다.
-  - 독립적인 추론이 가능해지며 코드 유지보수성이 크게 높아진다.
+    - 독자적인 사안으로 고려하면 안정성이 높고 가독성이 좋은 코드 작성이 가능하다.
+    - 독립적인 추론이 가능해지며 코드 유지보수성이 크게 높아진다.
 - TODO : 개인적으로 느낀 부분, 추가 인용문 작성
 
 **참고 자료**
