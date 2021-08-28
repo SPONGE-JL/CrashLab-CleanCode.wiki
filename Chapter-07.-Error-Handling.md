@@ -1,3 +1,6 @@
+[Read in Wiki](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)
+---
+
 2021.09.04 (SAT) 10:20-12:00 (100mins)  
 🚀 **Lead by. '[YoungMin](https://github.com/ym1085)'**
 
@@ -10,13 +13,24 @@
   - 오류 처리 코드로 인해 프로그램 논리를 이해하기 어려워진다면 깨끗한 코드라 부르기 어렵다.
 ```
 
-## 들어가기에 앞서, 그렇다면 오류와 예외란 무엇인가? 🤔
+## 오류와 예외? 🤔
 
-```yaml
+> **오류**와 **예외**란 무엇이고 어떤 **차이점**이 있는가?
 
-```
+### 오류(Error)
 
-- TODO
+- **오류**란 **시스템**에 **비정상적인 상황**이 생겨 <u>해당 시스템(**Process**)이 종료되어야 할 수준의 수습할 수 없는 심각한 문제.</u>
+- **시스템 레벨**에서 발생하기에 <u>개발자가 미리 예측할 수 없는 심각한 오류.</u>
+
+### 예외(Exception)
+
+- **예외**란 **개발자가 구현한 로직에서 발생한 실수** 혹은 **사용자의 행동**에 의해 발생.
+- 오류와 달리 **개발자가 미리 예측하여 방지할 수 있기에 상황에 맞는 예외처리**(Exception Handle)를 해야한다.
+
+### 정리
+
+> 1. **오류**는 시스템에 비정상적인 상황이 생겨 프로세스가 종료 되어야 하는 상황.
+> 2. **예외**는 개발자의 로직이나 사용자의 행동에 의해 발생, 미리 예측이 가능하여 상황에 맞는 예외처리 구현.
 
 ## 오류 코드보다 예외를 사용하라
 
@@ -50,10 +64,10 @@ public class DeviceController {
 }
 ```
 
-- 위와 같은 방법을 함수를 호출한 즉시 오류를 확인해야 하기에, 호출자 코드가 복잡해진다.
+- 위와 같은 방법은 함수를 호출한 즉시 오류를 확인해야 하기에, 호출자 코드가 복잡해진다.
 - **오류가 발생하면 예외를 던지는 편이 낫다.**
     - 호출자 코드가 깔끔해진다.
-    - 🚀 <u>**코드의 논리 영역**와 **오류 처리 코드**를 분리할 수 있다.</u>
+    - <u>**코드의 논리 영역**와 **오류 처리 코드**를 분리할 수 있다.</u>🌟
 
 ```java
 // Good
@@ -83,16 +97,14 @@ public class DeviceController {
     - 디바이스의 상태를 파악하여 저장 후 종료하는 알고리즘.
     - 오류를 처리하는 알고리즘.
 
-### 기대 효과
+### 정리
 
-> 각 개념을 **독립적**으로 살펴보고 이해할 수 있다.  
-> **코드의 품질**과 **가독성**이 높아졌다.
+> 1. 각 개념을 **독립적**으로 살펴보고 이해할 수 있다.
+> 2. **코드의 품질**과 **가독성**이 높아졌다.
 
 ## Try-Catch-Finally 문부터 작성하라
 
-<img width="55%" height="100%" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/try-catch.png">
-
-<br>
+![](./images/try-catch.png)
 
 <figcaption>참고 : https://www.loginworks.com/blogs/exception-throw-handle-c/</figcaption> 
 
@@ -107,7 +119,7 @@ try 블록?:
 
 ### TDD(Test-Driven-Development) 방식으로 구현
 
-#### Step I - 단위 테스트 생성
+### Step I - 단위 테스트 생성
 
 ```java
 // 단위 테스트를 위해 @Test 어노테이션 사용
@@ -125,7 +137,7 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
 - `위 코드는 파일이 없으면 예외를 던지는지 알아보는 단위 테스트를 구현한 코드다.`
 - **예외를 발생**시켜야 하는데, **예외가 발생되지 않아 단위 테스트에 실패**한다.
 
-#### Step II - 파일에 직접 접근
+### Step II - 파일에 직접 접근
 
 ```java
 public List<RecordedGrip> retrieveSection(String sectionName) { 
@@ -142,7 +154,7 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
 - 파일을 직접 읽어들이는 코드를 작성해 보았다.
 - **파일을 읽는 과정에서 예외가 발생**하게 되면 **<u>해당 예외를 호출자에게 반환하게 되고 단위 테스트 성공하게 된다.</u>**
 
-#### Step III - 예외 처리 영역 리팩토리
+### Step III - 예외 처리 영역 리팩토리
 
 ```java
 public List<RecordedGrip> retrieveSection(String sectionName) { 
@@ -164,19 +176,16 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
 ```
 
 - catch 블록에서의 기존 예외 유형(**Exception e**)을 좁혀 리팩토리하는 과정을 거친다.
-- 자바에서는 `TODO~~~ Exception - 하위 예외들이 어쩌구 저쩌구`
 
 ## 미확인 예외를 사용하라
 
-> 여러 해 동안 프로그래머들은 **확인된 예외**의 장단점을 놓고 논쟁을 벌여왔다.  
+> 여러 해 동안 프로그래머들은 **확인된 예외**의 장단점을 놓고 논쟁을 벌여왔다.   
 > 자바 첫 버전이 **확인된 예외**를 선보였던 당시는 확인된 예외(Checked Exception)가 멋진 아이디어로 여겨졌다.   
 > <u>하지만 **안정적인 소프트웨어를 제작하는 요소로 확인된 예외**는 반드시 필요하지 않다는 사실이 분명해졌다.</u>
 
 ### 미확인 예외 vs 확인된 예외
 
-<img width="70%" height="100%" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/exception.png">
-
-<br>
+![](./images/exception.png)
 
 <figcaption>참고 : https://zzang9ha.tistory.com/335</figcaption>
 
@@ -195,7 +204,7 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
     - 즉, **하위 단계에서 코드를 변경**하면 **상위 단계 메서드 선언부**를 전부 고쳐야 한다는 말이다.
 - **모듈과 관련된 코드가 바뀌지 않아도**, **선언부가 변경**되었기에 **다시 빌드 후 배포** 해야한다.
 
-#### Step I - OCP 위반?
+### Step I - OCP 위반?
 
 ```java
 class HandleCheckedException {
@@ -247,15 +256,15 @@ public class CheckException {
 
 ## 예외에 의미를 제공하라
 
-> **예외를 던질 때는 전후상황을 덧붙인다**. 그러면 오류가 발생한 **원인**과 **위치**를 찾기가 쉽다. 👍
+> **예외를 던질 때는 전후상황을 덧붙인다**. 그러면 오류가 발생한 **원인**과 **위치**를 찾기가 쉽다.
 
-### 전후 상황을 덧붙인다? 🤔
+### 전후 상황을 덧붙인다?
 
 - 오류 메시지에 **정보**를 담아 예외와 함께 던진다.
 - **실패한 연산 이름**과 **실패 유형**도 언급한다.
 - <u>애플리케이션이 **로깅 기능**을 사용한다면 catch 블록에서 오류를 기록하도록 **충분한 정보**를 넘겨준다.</u>
 
-#### Step I - Java & Javascript
+### Step I - 예외 발생 시 로그 작성
 
 ```java
 try {
@@ -264,29 +273,22 @@ try {
     log.debug("Fail to call API = " + url, e);
 }
 ```
-````javascript
-try {
-  
-} catch (IOException e) {
-  
-}
-````
 
 - process(url) 호출 실패 시, `실패 메시지`와 `실패 정보`를 남긴다
 
-## 호출자를 고려해 <u>예외 클래스를 정의</u>하라
+## 호출자를 고려해 예외 클래스를 정의하라
 
 ```yaml
 오류를 분류하는 방법?:
-  - 오류를 분류하는 방법은 수없이 많고, 오류가 발생한 위치를 통해 분류가 가능하다.   
+  - 오류를 분류하는 방법은 수 없이 많고, 오류가 발생한 위치를 통해 분류가 가능하다.   
   - 즉, 오류가 발생한 "컴포넌트", "유형"으로 오류를 분류 할 수 있다.
   - 애플리케이션에서 오류를 정의할 때 "가장 중요한 관심사는 오류를 잡아내는 방법"이다.   
 ```
 
-### Exception Class?
+### 예외 클래스(Exception Class)?
 
-- **Exception Class**(예외 클래스)를 만들 때 가장 중요한것은 **어떤 방식으로 예외를 잡을까**이다.
-- [써드파티 라이브러리]()를 사용하는 경우 그것들을 Wrapping 함으로써 라이브러리 교체 등의 변경이 있는 경우 대응이 쉬워진다.
+- **예외 클래스**(Exception Class)를 만들 때 가장 중요한것은 **어떤 방식으로 예외를 잡을까**이다.
+- [써드파티 라이브러리(Third Party Library)]()를 사용하는 경우 그것들을 Wrapping 함으로써 라이브러리 교체 등의 변경이 있는 경우 대응이 쉬워진다.
 - 호출부에서는 하나의 Exception 만 처리하고 예외 클래스를 만들어 throws 하는 형태로 사용해보자.
 
 ```java
@@ -366,13 +368,37 @@ public class ConnectACMEPortAPI {
     - 추후 다른 라이브러리로 갈아타도 비용이 적다.
     - Wrapper Class에서 외부 API를 호출하는 대신, 테스트 코드를 넣어주는 방법으로 테스트가 용이해진다.
 
-> 혼히 예외 클래스가 하나만 있어도 충분한 코드가 많다.   
-> 예외 클래스에 포함된 정보로 오류를 구분해도 괜찮은 경우가 그렇다.   
-> 위 같은 이유로, **<u>한 예외는 잡아내고 다른 예외는 무시해도 괜찮은 경우 여러 예외 클래스 사용을 지향하자.</u>**
+> - 혼히 예외 클래스가 하나만 있어도 충분한 코드가 많다.   
+> - 예외 클래스에 포함된 정보로 오류를 구분해도 괜찮은 경우가 그렇다.   
+> - 위 같은 이유로, **<u>한 예외는 잡아내고 다른 예외는 무시해도 괜찮은 경우 여러 예외 클래스 사용을 지향하자.</u>**
 
 ## 정상 흐름을 정의하라
 
-- TODO 
+```java
+// Bad
+try {
+  MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
+  m_total += expenses.getTotal();
+} catch (MealExpensesNotFound e) {
+  m_total += getMealPerDiem();
+}
+```
+```java
+// Good
+MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
+m_total += expenses.getTotal();
+...
+
+public class PerDiemMealExpenses implements MealExpenses {
+  public int getTotal() { 
+    // 기본값으로 일일 기본 식비를 반환한다. 
+  }
+}
+```
+
+- 두 번째 코드를 **특수 사례 패턴**(Special Case Pattern)이라고 부른다.
+  - **클래스**나 **객체**를 조작하여 **특수 사례**를 처리하는 방식.
+  - 클래스나 객체가 예외적인 상황을 **캡슐화**하여 처리하기 때문에, **<u>클라이언트 코드가 예외적인 상황을 처리할 필요가 없어진다.</u>**
 
 ## null을 반환하지 마라
 
@@ -401,26 +427,27 @@ public void regsiterItem(Item item) {
 
 - 이런 코드를 기반으로 코드를 짜왔다면 무엇이 문제인지 무엇이 나쁜지 모를수도 있다.
 - 일단 위 코드는 **나쁜 코드다!**
-- `왜 나쁜 코드인가?` 🤷
+- `왜 나쁜 코드인가?`
     - <u>null을 반환하는 코드는 **일거리를 늘릴뿐만 아니라 호출자에게 문제를 떠넘긴다. 좋지 못한 코딩 습관.**</u>
     - 누구 하나라도 null 확인을 빼먹는다면 애플리케이션이 통제 불능에 빠질지 모른다.
-    - null을 리턴하고 싶은 생각이 들면 `특수 사례 객체`를 리턴하라. ex) `Collections.emptyList()`
+    - null을 리턴하고 싶은 생각이 들면 `특수 사례 객체`를 리턴하라. 
+    - ex) `Collections.emptyList()`
 
-#### Problem
+### Problem
 
 - **null 확인이 누락된 문제**이지만, **<u>더 큰 문제는 null 확인이 너무 많다는게 더욱 더 문제다.</u>**
 - 둘째 행에 null 확인이 빠진 부분.
 - 만약 peristentStore.getItemRegistry()가 **null**을 반환하는 경우.
 - 위쪽 어디선가 NullpointException을 잡을지도 모르지만, 어느쪽이든 좋지 않다.
 
-<img width="90%" height="100%" alt="스크린샷 2021-08-20 21 50 04" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/7c534372a83866bbb52d85a36cdfcdf2fbd52373/Chapter07-ErrorHandling/images/nullpointException.png">
+![](./images/nullpointException.png)
 
-#### Solution
+### Solution
 
 - `예외를 던진다`
 - `특수 사례 객체를 반환한다`
 
-#### Step I - 특수 사례 객체 예제
+### Step I - 특수 사례 객체 예제
 
 ```java
 // Bad
@@ -451,7 +478,7 @@ public List<Employee> getEmployees() {
 - getEmployees()는 null도 반환 한다. 하지만 굳이 null을 반환할 필요가 있는가?
 - getEmployees()를 조금 수정하여 특수 사례 객체 (Collections.emptyList()) 를 반환한다.
 
-#### Step II - 널 오브젝트 패턴 활용 (개개인의 의견 공유)
+### Step II - 널 오브젝트 패턴 활용
 
 ```java
 // Before
@@ -464,15 +491,105 @@ public List<Employee> getEmployees() {
 
 ## null을 전달하지 마라
 
-- TODO 
+- **<u>메서드에서 null을 반환하는 방식도 나쁘지만 메서드로 null을 전달하는 방식은 더 나쁘다.</u>**
+- 즉, 정상적인 인수로 null을 기대하는 API가 아니라면 메서드로 null을 전달하는 코드는 최대한 피한다.
 
+### Step I - 두 지점 사이의 거리 계산 : 기본
+
+```java
+// Basic
+public class MetricsCalculator {
+  
+  public double xProjection(Point p1, Point p2) {
+    return (p2.x - p1.x) * 1.5;
+  }
+  ...
+}
+```
+```java
+public static void main(String[] args) {
+  MetricsCalculator calculator = new MetricsCalculator(); // Create Object 
+  calculator.xProjection(null, new Point(12, 13)); // Call function xProjection
+}
+```
+
+- 위 코드처럼 첫 번째 인수 값에 **null**을 전달한다면 어떻게 될까?
+  - **`NullPointerException 발생!`**
+
+### Step II - 두 지점 사이의 거리 계산 : 예외 유형 던지기
+
+```java
+// Handle Exception
+public class MetricsCalculator {
+  
+  public double xProjection(Point p1, Point p2) {
+    
+    if (p1 == null || p2 == null) {
+      throw InvalidArgumentException("Invalid argument for MetricsCalculator.xProjection"); // Throw Current Exception
+    }
+    
+    return (p2.x - p1.x) * 1.5;
+  }
+  ...
+}
+```
+
+- 매개변수값 `p1`, `p2` 값에 대한 유효성 처리 후 예외가 발생하면 `InvalidArgumentException`을 예외로 던진다.
+- **예외**를 상위 **호출부**에게 던져서 해당 예외를 처리하도록 구현 하였다.
+
+### Step III - 두 지점 사이의 거리 계산 : assert문 사용
+
+```java
+// Use Assert 
+public class MetricsCalculator {
+
+public double xProjection(Point p1, Point p2) {
+    assert p1 != null : "p1 should not be null";
+    assert p2 != null : "p2 should not be null";
+    return (p2.x - p1.x) * 1.5;
+}
+...
+}
+```
+
+- `assert`는 `JDK 1.4` 부터 지원이되는 객체가 아닌 `예약어`
+
+### Step IV - 간단한 계산 예제
+
+```java
+public class AssertTest {
+
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num1 = sc.nextInt();
+    int num2 = sc.nextInt();
+    
+    System.out.println("result = " + calculator(num1, num2)); // 결과 출력
+  }
+
+  public static int calculator(int num1, int num2) {
+    assert num1 > 0 : "a is less than 0";
+    assert num2 > 0 : "b is less than 0";
+    return num1 + num2;
+  }
+}
+```
+
+- 자바 assert문 사용.
+- 예외가 발생하면 아래와 같은 형태로 **Exception**을 발생 시킨다.
+
+![](./images/assert.png)
 
 ## 결론
 
-- TODO
+- 깨끗한 코드는 가독성이 높아야하며 안정성 역시 높아야 한다.
+- **<u>오류 처리를 프로그램 논리와 분리.</u>** 🌟
+  - 독자적인 사안으로 고려하면 안정성이 높고 가독성이 좋은 코드 작성이 가능하다.
+  - 독립적인 추론이 가능해지며 코드 유지보수성이 크게 높아진다.
+- TODO : 개인적으로 느낀 부분, 추가 인용문 작성
 
-**참고하면 좋을 자료**
+**참고 자료**
 
-- [참고하면 좋은 Exception 처리 방법](https://www.slipp.net/questions/350)
+- [Exception 처리 방법](https://www.slipp.net/questions/350)
 - [널 으브젝트 패턴 (Null Object Pattern)](https://johngrib.github.io/wiki/null-object-pattern/)
 - [백기선님 스타디 - 예외 처리](https://blog.baesangwoo.dev/posts/java-livestudy-9week/)
