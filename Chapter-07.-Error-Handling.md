@@ -270,7 +270,7 @@ public List<RecordedGrip> retrieveSection(String sectionName){
 
 ### 미확인 예외 vs 확인된 예외
 
-<img width="50%" height="100%" alt="try~catch 이미지" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/eaf758ed4261f95bab34760928e72847e9c3becc/Chapter07-ErrorHandling/images/exception.png">
+<img width="70%" height="100%" alt="try~catch 이미지" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/eaf758ed4261f95bab34760928e72847e9c3becc/Chapter07-ErrorHandling/images/exception.png">
 
 | | Checked Exception | Unchecked Exception|
 |---|---|---|
