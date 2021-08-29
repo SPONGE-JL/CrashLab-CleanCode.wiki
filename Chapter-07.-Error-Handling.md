@@ -1,3 +1,6 @@
+[Read in Wiki](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)
+---
+
 2021.09.04 (SAT) 10:20-12:00 (100mins)  
 🚀 **Lead by. '[YoungMin](https://github.com/ym1085)'**
 
@@ -99,11 +102,92 @@ public class DeviceController {
 - 위 코드를 보면 앞서 **뒤섞였던 개념을 분리 하였다**.
     - 디바이스의 상태를 파악하여 저장 후 종료하는 알고리즘.
     - 오류를 처리하는 알고리즘.
+- 각 개념을 **독립적**으로 살펴보고 이해할 수 있다.
+- **코드의 품질**과 **가독성**이 높아졌다.
 
-### 정리
+## throw vs throws
 
-> 1. 각 개념을 **독립적**으로 살펴보고 이해할 수 있다.
-> 2. **코드의 품질**과 **가독성**이 높아졌다.
+```yaml
+throw와 throws의 차이?:
+  - throws와 throw는 둘 다 예외(Exception)을 발생 시킨다는 것에는 차이가 없다.
+  - 하지만 두 키워드 사이에는 차이점이 존재한다.
+```
+
+### throw
+
+```java
+class CheckedException extends Exception {
+
+  public CheckedException(String message) {
+    super(message);
+  }
+}
+
+class UnCheckedException extends RuntimeException {
+
+  public UnCheckedException(String message) {
+    super(message);
+  }
+}
+```
+```java
+class Student {
+  ...
+
+  public void callStudent() {
+    try {
+      if ( null == this.name || null == this.age ) {
+        throw new CheckedException("An exception has occurred in callStudent method");
+      }
+      System.out.println("이름 = " + this.name + ", 나이 = " + this.age);
+    } catch (CheckedException e) {
+      e.printStackTrace();
+    }
+  }
+}
+
+public class HandleException {
+
+  public static void main(String[] args) {
+    Student st = new Student("kym", "29");
+    st.callStudent();
+    
+    st = new Student(null, "23");
+    st.callStudent();
+  }
+}
+```
+
+- `throw`는 메서드 내에서 예외 처리 하기 위해, 개발자가 예외(Exception)를 강제로 발생시키는 것.
+- 애플리케이션이 예외를 적절히 처리하지 못하면 프로그램이 죽거나 오작동하게 된다.
+
+### throws
+
+```java
+public class ThrowsTest {
+
+  public static void main(String[] args) {
+    System.out.println("====Throws TEST====");
+    method1();
+  }
+
+  public static void method1() {
+    try {
+      method2();
+    } catch (ClassNotFoundException e) {
+      e.printStackTrace();
+    }
+  }
+
+  public static void method2() throws ClassNotFoundException {
+    // ok : java.lang.String
+    Class clazz = Class.forName("java.lang.StringError");
+  }
+}
+```
+
+- 현재 메서드를 기준으로 자신을 호출한 상위 메서드로 [Exception](./images/classNotFound.png)을 발생 시킨다.
+- `throws` 키워드를 사용하는 메서드를 호출한 상위 메서드에게 에러 처리에 대한 책임을 전가한다.
 
 ## Try-Catch-Finally 문부터 작성하라
 
@@ -202,7 +286,7 @@ public List<RecordedGrip> retrieveSection(String sectionName){
 
 - 위에서 설명하였지만 Checked Exception은 확인된 예외로 **컴파일 시점**에 확인되는 예외를 말한다.
 - **확인된 예외**는 [OCP 원칙](https://steady-coding.tistory.com/378) 을 위반한다.
-    - <u>메서드에서 확인된 예외를 던졌는데 catch 블록이 세 단계 위에 있다면, **그 사이 메서드 모두가 선언부에 해당 예외를 정의해야 한다**.</u>
+    - 메서드에서 확인된 예외를 던졌는데 catch 블록이 세 단계 위에 있다면, **<u>그 사이 메서드 모두가 선언부에 해당 예외를 정의해야 한다**.</u>
     - 즉, **하위 단계에서 코드를 변경**하면 **상위 단계 메서드 선언부**를 전부 고쳐야 한다는 말이다.
 - **모듈과 관련된 코드가 바뀌지 않아도**, **선언부가 변경**되었기에 **다시 빌드 후 배포** 해야한다.
 
@@ -292,7 +376,7 @@ try{
 ### 예외 클래스(Exception Class)?
 
 - **예외 클래스**(Exception Class)를 만들 때 가장 중요한것은 **어떤 방식으로 예외를 잡을까**이다.
-- [써드파티 라이브러리(Third Party Library)]()를 사용하는 경우 그것들을 Wrapping 함으로써 라이브러리 교체 등의 변경이 있는 경우 대응이 쉬워진다.
+- **써드파티 라이브러리**(Third Party Library)를 사용하는 경우 그것들을 Wrapping 함으로써 라이브러리 교체 등의 변경이 있는 경우 대응이 쉬워진다.
 - 호출부에서는 하나의 Exception 만 처리하고 예외 클래스를 만들어 throws 하는 형태로 사용해보자.
 
 ```java
@@ -382,10 +466,14 @@ public class ConnectACMEPortAPI {
 ## 정상 흐름을 정의하라
 
 ```yaml
-TODO:
-  - TODO1
-  - TODO2
+앞 절에서 충고한 지침을 통해 비즈니스 논리와 오류 처리가 잘 분리된 코드가 나온다:
+  - 오류 감지가 프로그램 언저리로 밀려난다.
+  - 때로는 이러한 중단이 적합하지 않을때가 있다.
+  - 객체를 조작해 특수사례를 처리하거나, 특수 사례 패턴으로 클래스를 만든다.
+    - 클라이언트 코드가 예외적인 상황을 처리할 필요가 없어진다.
 ```
+
+### Step I - 비용 청구 총계 계산 
 
 ```java
 // Bad
@@ -458,8 +546,6 @@ public void regsiterItem(Item item) {
 - 만약 peristentStore.getItemRegistry()가 **null**을 반환하는 경우.
 - 위쪽 어디선가 NullpointException을 잡을지도 모르지만, 어느쪽이든 좋지 않다.
 
-![](./images/nullpointException.png)
-
 ### 해결책
 
 - `예외를 던진다`
@@ -498,18 +584,6 @@ public List<Employee> getEmployees() {
 - getEmployees()는 null도 반환 한다. 하지만 굳이 null을 반환할 필요가 있는가?
 - getEmployees()를 조금 수정하여 특수 사례 객체 (Collections.emptyList()) 를 반환한다.
 
-### Step II - 널 오브젝트 패턴 활용
-
-```java
-// Before
-
-```
-
-````java
-// After
-
-````
-
 ## null을 전달하지 마라
 
 ```yaml
@@ -533,7 +607,7 @@ public class MetricsCalculator {
 
 ```java
 public static void main(String[]args) {
-  MetricsCalculator calculator=new MetricsCalculator(); // Create Object
+  MetricsCalculator calculator = new MetricsCalculator(); // Create Object
   calculator.xProjection(null,new Point(12,13)); // Call function xProjection
 }
 ```
@@ -604,18 +678,16 @@ public class AssertTest {
 - 자바 assert문 사용.
 - 예외가 발생하면 아래와 같은 형태로 **Exception**을 발생 시킨다.
 
-![](./images/assert.png)
-
 ## 결론
 
 - 깨끗한 코드는 가독성이 높아야하며 안정성 역시 높아야 한다.
 - **<u>오류 처리를 프로그램 논리와 분리.</u>** 🌟
-    - 독자적인 사안으로 고려하면 안정성이 높고 가독성이 좋은 코드 작성이 가능하다.
-    - 독립적인 추론이 가능해지며 코드 유지보수성이 크게 높아진다.
-- TODO : 개인적으로 느낀 부분, 추가 인용문 작성
+    - 독자적인 사안으로 고려하면 **안정성**이 높고 **가독성**이 좋은 코드 작성이 가능하다.
+    - 독립적인 추론이 가능해지며 **코드 유지보수성**이 크게 높아진다.
+- 올바른 오류 처리를 통해 코드의 가독성과 애플리케이션의 안정성을 높이기 위해 심여를 기울이자.
 
 **참고 자료**
 
 - [Exception 처리 방법](https://www.slipp.net/questions/350)
-- [널 으브젝트 패턴 (Null Object Pattern)](https://johngrib.github.io/wiki/null-object-pattern/)
 - [백기선님 스타디 - 예외 처리](https://blog.baesangwoo.dev/posts/java-livestudy-9week/)
+- [throws와 throw의 차이](https://wonyong-jang.github.io/java/2020/07/27/Java-throws-throw.html)
