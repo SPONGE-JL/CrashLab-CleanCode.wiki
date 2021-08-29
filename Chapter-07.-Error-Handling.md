@@ -1,3 +1,6 @@
+[Read in Wiki](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)
+---
+
 2021.09.04 (SAT) 10:20-12:00 (100mins)  
 🚀 **Lead by. '[YoungMin](https://github.com/ym1085)'**
 
@@ -183,12 +186,12 @@ public class ThrowsTest {
 }
 ```
 
-- 현재 메서드를 기준으로 자신을 호출한 상위 메서드로 [Exception](./images/classNotFound.png)을 발생 시킨다.
+- 현재 메서드를 기준으로 자신을 호출한 상위 메서드로 [Exception](https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/eaf758ed4261f95bab34760928e72847e9c3becc/Chapter07-ErrorHandling/images/classNotFound.png)을 발생 시킨다.
 - `throws` 키워드를 사용하는 메서드를 호출한 상위 메서드에게 에러 처리에 대한 책임을 전가한다.
 
 ## Try-Catch-Finally 문부터 작성하라
 
-![](./images/try-catch.png)
+<img width="50%" height="100%" alt="try~catch 이미지" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/eaf758ed4261f95bab34760928e72847e9c3becc/Chapter07-ErrorHandling/images/try-catch.png">
 
 ```yaml
 Try-Catch-Finally?:
@@ -270,7 +273,7 @@ public List<RecordedGrip> retrieveSection(String sectionName){
 
 ### 미확인 예외 vs 확인된 예외
 
-![](./images/exception.png)
+<img width="50%" height="100%" alt="try~catch 이미지" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/eaf758ed4261f95bab34760928e72847e9c3becc/Chapter07-ErrorHandling/images/exception.png">
 
 | | Checked Exception | Unchecked Exception|
 |---|---|---|
