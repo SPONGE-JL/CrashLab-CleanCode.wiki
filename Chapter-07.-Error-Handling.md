@@ -1,6 +1,3 @@
-[Read in Wiki](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-07.-Error-Handling)
----
-
 2021.09.04 (SAT) 10:20-12:00 (100mins)  
 🚀 **Lead by. '[YoungMin](https://github.com/ym1085)'**
 
