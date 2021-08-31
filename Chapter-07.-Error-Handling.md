@@ -13,7 +13,7 @@
 ## 오류(Error)와 예외(Exception)
 
 ```yaml
-들어가기에 앞서 오류와 예외에 대해 간략히 알아보자: 
+들어가기에 앞서 오류와 예외에 대해 간략히 알아보자:
   - 오류 그리고 예외란 무엇인가?
   - 오류와 예외는 어떤 차이가 있는가? 
 ```
@@ -34,34 +34,34 @@
 왜 오류 코드보다 예외 사용을 지향해야 하는가?:
   - 얼마 전까지만 해도 예외를 지원하지 않는 프로그래밍 언어가 많았다.
   - 예외를 지원하지 않는 언어는 "오류를 처리하고 보고하는 방법이 제한적이다."
-    - 오류 플래그 설정
-    - 호출자에게 오류 코드 반환
+    - "오류 플래그" 설정
+    - 호출자에게 "오류 코드" 반환
 ```
 
-### Step I - 논리와 오류 처리 코드가 뒤섞임 
+### Step I - 논리와 오류 처리 코드가 뒤섞임
 
 ```java
 // Bad
 public class DeviceController {
   ...
 
-  public void sendShutDown() {
-    DeviceHandle handle = getHandle(DEV1); // 디바이스 상태를 점검 
+    public void sendShutDown() {
+        DeviceHandle handle = getHandle(DEV1); // Check Device Status 
 
-    if (handle != DeviceHand.INVALID) {
-      retrieveDeviceRecord(handle); // 레코드 필드에 디바이스 상태를 저장한다
+        if (handle != DeviceHand.INVALID) {
+            retrieveDeviceRecord(handle); // Save device status to record field
 
-      if (record.getStatus() == DEVICE_SUSPENDED) { // 디바이스가 일시정지가 아니면 종료
-        pauseDevice(handle);
-        clearDeviceWorkQueue(handle);
-        closeDevice(handle);
-      } else {
-        logger.log("Device suspended. Unable to shut down");
-      }
-    } else {
-      logger.log("Invalid handle for: " + DEV1.toString());
+            if (record.getStatus() == DEVICE_SUSPENDED) { // Shut down if device is not paused
+                pauseDevice(handle);
+                clearDeviceWorkQueue(handle);
+                closeDevice(handle);
+            } else {
+                logger.log("Device suspended. Unable to shut down");
+            }
+        } else {
+            logger.log("Invalid handle for: " + DEV1.toString());
+        }
     }
-  }
 }
 ```
 
@@ -77,32 +77,32 @@ public class DeviceController {
 public class DeviceController {
   ...
 
-  public void sendShutDown() {
-    try {
-      tryToShutDown(); // 간결해진 호출문
-    } catch (DeviceShutDownError e) {
-      logger.log(e);
+    public void sendShutDown() {
+        try {
+            tryToShutDown(); // Simplified call statement
+        } catch (DeviceShutDownError e) {
+            logger.log(e);
+        }
     }
-  }
 
-  private void tryToShutDown() throws DeviceShutDownError {
-    DeviceHandle handle = getHandle(DEV1); // 디바이스 상태 점검
-    DeviceRecord record = retrieveDeviceRecord(handle);
+    private void tryToShutDown() throws DeviceShutDownError {
+        DeviceHandle handle = getHandle(DEV1); // Check Device Status
+        DeviceRecord record = retrieveDeviceRecord(handle);
 
-    pauseDevice(handle);
-    clearDeviceWorkQueue(handle);
-    closeDevice(handle);
-  }
-  
-  private DeviceHandle getHandle(DeviceId id) {
-    ...
-    throw new DeviceShutDownError("Invalid handle for: " + id.toString());
-    ...
-  }
+        pauseDevice(handle);
+        clearDeviceWorkQueue(handle);
+        closeDevice(handle);
+    }
+
+    private DeviceHandle getHandle(DeviceId id) {
+        ...
+        throw new DeviceShutDownError("Invalid handle for: " + id.toString());
+        ...
+    }
 }
 ```
 
-- 위 코드를 보면 앞서 **뒤섞였던 개념을 분리 하였다**.
+- 위 코드를 보면 앞서 **뒤 섞였던 개념을 분리 하였다**.
     - 디바이스의 상태를 파악하여 저장 후 종료하는 알고리즘.
     - 오류를 처리하는 알고리즘.
 - 각 개념을 **독립적**으로 살펴보고 이해할 수 있다.
@@ -121,43 +121,44 @@ throw와 throws의 차이?:
 ```java
 class CheckedException extends Exception {
 
-  public CheckedException(String message) {
-    super(message);
-  }
+    public CheckedException(String message) {
+        super(message);
+    }
 }
 
 class UnCheckedException extends RuntimeException {
 
-  public UnCheckedException(String message) {
-    super(message);
-  }
+    public UnCheckedException(String message) {
+        super(message);
+    }
 }
 ```
+
 ```java
 class Student {
-  ...
+    ...
 
-  public void callStudent() {
-    try {
-      if ( null == this.name || null == this.age ) {
-        throw new CheckedException("An exception has occurred in callStudent method");
-      }
-      System.out.println("이름 = " + this.name + ", 나이 = " + this.age);
-    } catch (CheckedException e) {
-      e.printStackTrace();
+    public void callStudent() {
+        try {
+            if (null == this.name || null == this.age) {
+                throw new CheckedException("An exception has occurred in callStudent method");
+            }
+            System.out.println("이름 = " + this.name + ", 나이 = " + this.age);
+        } catch (CheckedException e) {
+            e.printStackTrace();
+        }
     }
-  }
 }
 
 public class HandleException {
 
-  public static void main(String[] args) {
-    Student st = new Student("kym", "29");
-    st.callStudent();
-    
-    st = new Student(null, "23");
-    st.callStudent();
-  }
+    public static void main(String[] args) {
+        Student st = new Student("kym", "29");
+        st.callStudent();
+
+        st = new Student(null, "23");
+        st.callStudent();
+    }
 }
 ```
 
@@ -169,23 +170,23 @@ public class HandleException {
 ```java
 public class ThrowsTest {
 
-  public static void main(String[] args) {
-    System.out.println("====Throws TEST====");
-    method1();
-  }
-
-  public static void method1() {
-    try {
-      method2();
-    } catch (ClassNotFoundException e) {
-      e.printStackTrace();
+    public static void main(String[] args) {
+        System.out.println("====Throws TEST====");
+        method1();
     }
-  }
 
-  public static void method2() throws ClassNotFoundException {
-    // ok : java.lang.String
-    Class clazz = Class.forName("java.lang.StringError");
-  }
+    public static void method1() {
+        try {
+            method2();
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void method2() throws ClassNotFoundException {
+        // ok : java.lang.String
+        Class clazz = Class.forName("java.lang.StringError"); // error!
+    }
 }
 ```
 
@@ -212,13 +213,13 @@ Try-Catch-Finally?:
 ```java
 // 단위 테스트를 위해 @Test 어노테이션 사용
 @Test(expected = StorageException.class)
-public void retrieveSectionShouldThrowOnInvalidFileName(){
-  sectionStore.retrieveSection("invalid - file");
+public void retrieveSectionShouldThrowOnInvalidFileName() {
+    sectionStore.retrieveSection("invalid - file");
 }
 
-public List<RecordedGrip> retrieveSection(String sectionName){
-  // 예외 발생을 위해 해당 라인에서의 어떤 제스처가 필요함
-  return new ArrayList<RecordedGrip>();              
+public List<RecordedGrip> retrieveSection(String sectionName) {
+    // This Line : 예외 발생을 위해 해당 라인에서의 어떠한 제스처가 필요함
+    return new ArrayList<RecordedGrip>();
 }
 ```
 
@@ -228,14 +229,14 @@ public List<RecordedGrip> retrieveSection(String sectionName){
 ### Step II - 파일에 직접 접근
 
 ```java
-public List<RecordedGrip> retrieveSection(String sectionName){
-  try{
-    FileInputStream fis=new FileInputStream(sectionName);
-  }catch(Exception e){
-    throw new StorageException("retrieval error = ",e);
-  }
+public List<RecordedGrip> retrieveSection(String sectionName) {
+    try {
+        FileInputStream fis = new FileInputStream(sectionName);
+    } catch (Exception e) {
+        throw new StorageException("retrieval error = ",e);
+    }
     
-  return new ArrayList<RecordedGrip>();
+    return new ArrayList<RecordedGrip>();
 }
 ```
 
@@ -245,22 +246,22 @@ public List<RecordedGrip> retrieveSection(String sectionName){
 ### Step III - 예외 처리 영역 리팩토리
 
 ```java
-public List<RecordedGrip> retrieveSection(String sectionName){
-    try{
-      FileInputStream fis=new FileInputStream(sectionName);
+public List<RecordedGrip> retrieveSection(String sectionName) {
+    try {
+        FileInputStream fis=new FileInputStream(sectionName);
 
-      // 비즈니스 로직 영역
-      // ..
-      // ..    
-      // end
-        
-      fis.close();
+        // 비즈니스 로직 영역
+        // ..
+        // ..    
+        // end
+
+        fis.close();
     } catch (FileNotFoundException e) {
-      throw new StorageException("retrieval error = ",e);
+        throw new StorageException("retrieval error = ",e);
     }
-    
+
     return new ArrayList<RecordedGrip>();
-    }
+}
 ```
 
 - catch 블록에서의 기존 예외 유형(**Exception e**)을 좁혀 리팩토리하는 과정을 거친다.
@@ -298,50 +299,50 @@ public List<RecordedGrip> retrieveSection(String sectionName){
 ```java
 class HandleCheckedException {
 
-  public void catchFileInputException() {
-    try {
-      test01();
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-  }
-
-  public void test01() throws IOException {
-    test02();
-  }
-
-  public void test02() throws IOException {
-    test03();
-  }
-
-  public void test03() throws IOException {
-    FileInputStream fst = new FileInputStream(new File("/Users/youngminkim/Desktop/Images/naver2.png"));
-    FileOutputStream fos = null;
-    int cnt = 0;
-
-    while ((cnt = fst.read()) != -1) {
-      System.out.println("cnt = " + cnt);
-      break;
+    public void catchFileInputException() {
+        try {
+            method1();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    fst.close();
-  }
+    public void method1() throws IOException {
+        method2();
+    }
+
+    public void method2() throws IOException {
+        method3();
+    }
+
+    public void method3() throws IOException {
+        FileInputStream fst = new FileInputStream(new File("/Users/youngminkim/Desktop/Images/naver2.png"));
+        FileOutputStream fos = null;
+        int cnt = 0;
+
+        while ((cnt = fst.read()) != -1) {
+            System.out.println("cnt = " + cnt);
+            break;
+        }
+
+        fst.close();
+    }
 }
 
 public class CheckException {
 
-  public static void main(String[] args) {
-    HandleCheckedException h = new HandleCheckedException();
-    h.catchFileInputException(); // call method
-  }
+    public static void main(String[] args) {
+        HandleCheckedException h = new HandleCheckedException();
+        h.catchFileInputException(); // call method
+    }
 }
 ```
 
 - 위 코드를 보면 **main 메서드 내에서 객체를 생성한 후 파일을 읽어들이는 로직을 작성**하였다.
-- main -> catchFileInputException -> test01() -> test02() -> test03()
-    - test03() throws IOException 은 test02() 메서드가 받게 된다.
-    - test02() 메서드는 해당 예외를 try ~ catch로 처리하거나, 상위 메서드(자신을 호출한 메서드)에 넘겨야한다.
-- 이러한 특징으로 인해 최하단(**마지막 호출된 메서드**)부터 최상단(**최초로 다른 메서드를 호출한 메서드**)까지 연쇄 작용이 일어난다.
+- main -> catchFileInputException -> method1() -> method2() -> method3()
+    - method3() **throws IOException** 은 method2() 메서드가 받게 된다.
+    - method2() 메서드는 해당 예외를 `try~catch`로 처리하거나, 상위 메서드(자신을 호출한 메서드)에 넘겨야한다.
+- 이러한 특징으로 인해 최하단(**마지막 호출된 메서드**)부터 최상단(**최초로 다른 메서드를 호출한 메서드**)까지 **연쇄 작용**이 일어난다.
 
 ## 예외에 의미를 제공하라
 
@@ -355,27 +356,30 @@ public class CheckException {
 - **애플리케이션이 로깅 기능**을 사용 한다면 catch 블록에서 오류를 기록하도록 **충분한 정보**를 넘겨준다.
 
 ### Step I - 예외 발생 시 로그 작성
+
 ```java
 // Bad
 try {
-  process(url);
+    process(url);
 } catch(IOException e) {
-  // 공란
+    // 공란
 }
 
 // Bad
 try {
-  process(url);  
+    process(url);
 } catch(IOException e) {
-  e.printStackTrace();
+    // 단순히 기본 에러 메시지 출력
+    e.printStackTrace();
 }
 ```
+
 ```java
 // Good
 try {
-  process(url);
+    process(url);
 } catch(IOException e) {
-  log.debug("Fail to call API = " + url,e);
+    log.debug("Fail to call API = " + url, e);
 }
 ```
 
@@ -400,24 +404,24 @@ try {
 // Bad
 public class ConnectACMEPortAPI {
 
-  public static void main(String[] args) {
-    ACMEPort port = new ACMEPort(12);
+    public static void main(String[] args) {
+        ACMEPort port = new ACMEPort(12);
 
-    try {
-      port.open();
-    } catch (DeviceResponseException e) {
-      reportPortError(e);
-      logger.log("Device response exception = ", e);
-    } catch (ATM1212UnlockedException e) {
-      reportPortError(e);
-      logger.log("Unlock exception = ", e);
-    } catch (GMXError e) {
-      reportPortError(e);
-      logger.log("Device response exception = ", e);
-    } finally {
-      ...
+        try {
+            port.open();
+        } catch (DeviceResponseException e) {
+            reportPortError(e);
+            logger.log("Device response exception = ", e);
+        } catch (ATM1212UnlockedException e) {
+            reportPortError(e);
+            logger.log("Unlock exception = ", e);
+        } catch (GMXError e) {
+            reportPortError(e);
+            logger.log("Device response exception = ", e);
+        } finally {
+            ...
+        }
     }
-  }
 }
 ```
 
@@ -430,46 +434,46 @@ public class ConnectACMEPortAPI {
 // Wrapper Class(Exception Class)로 감싸서 처리
 class LocalPort {
 
-  private ACMEPort innerPort; // obj
+    private ACMEPort innerPort; // obj
 
-  public LocalPort(int portNumber) {
-    this.innerPort = portNumber;
-  }
-
-  public void open() {
-    try {
-      innerPort.open();
-    } catch (DeviceResponseException e) {
-      throw new PortDeviceFailure(e);
-    } catch (ATM1212UnlockedException e) {
-      throw new PortDeviceFailure(e);
-    } catch (GMXError e) {
-      throw new PortDeviceFailure(e);
+    public LocalPort(int portNumber) {
+        this.innerPort = portNumber;
     }
-  }
+
+    public void open() {
+        try {
+            innerPort.open();
+        } catch (DeviceResponseException e) {
+            throw new PortDeviceFailure(e);
+        } catch (ATM1212UnlockedException e) {
+            throw new PortDeviceFailure(e);
+        } catch (GMXError e) {
+            throw new PortDeviceFailure(e);
+        }
+    }
   ...
 }
 
 public class ConnectACMEPortAPI {
 
-  public static void main(String[] args) {
-    LocalPort port = new LocalPort(12);
+    public static void main(String[] args) {
+        LocalPort port = new LocalPort(12);
 
-    try {
-      port.open();
-    } catch (PortDeviceFailedException e) {
-      reportPortError(e);
-      logger.log(e.getMessage(), e);
-    } finally {
-      ...
+        try {
+            port.open();
+        } catch (PortDeviceFailedException e) {
+            reportPortError(e);
+            logger.log(e.getMessage(), e);
+        } finally {
+            ...
+        }
     }
-  }
 }
 ```
 
 - 실제로 **외부 API**를 사용할 때는 **감싸기 기법이 최선**이다.
 - `외부 API`를 클래스로 감싸면 아래와 같은 `장점`이 생긴다.
-    - 에러 처리 로직이 간결해진다. **`TODO`** => 추가 설명
+    - 에러 처리 로직이 **간결**해진다.
     - <u>**외부 라이브러리**와 **프로그램** 사이의 **의존성이 크게 줄어든다.</u>**
     - 추후 다른 라이브러리로 갈아타도 비용이 적다.
     - Wrapper Class에서 외부 API를 호출하는 대신, 테스트 코드를 넣어주는 방법으로 테스트가 용이해진다.
@@ -490,15 +494,15 @@ public class ConnectACMEPortAPI {
     - 클라이언트 코드가 예외적인 상황을 처리할 필요가 없어진다.
 ```
 
-### Step I - 비용 청구 총계 계산 
+### Step I - 비용 청구 총계 계산
 
 ```java
 // Bad
 try {
-  MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
-  m_total += expenses.getTotal();
-} catch(MealExpensesNotFound e) {
-  m_total += getMealPerDiem();
+    MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
+    m_total += expenses.getTotal();
+} catch (MealExpensesNotFound e) {
+    m_total += getMealPerDiem();
 }
 ```
 
@@ -506,12 +510,12 @@ try {
 // Good
 MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
 m_total += expenses.getTotal();
-...
 
 public class PerDiemMealExpenses implements MealExpenses {
-  public int getTotal() {
-    // 기본값으로 일일 기본 식비를 반환한다. 
-  }
+
+    public int getTotal() {
+        // 기본값으로 일일 기본 식비를 반환한다.
+    }
 }
 ```
 
@@ -522,7 +526,7 @@ public class PerDiemMealExpenses implements MealExpenses {
 ## null을 반환하지 마라
 
 ````yaml
-무의식적으로 할 수 있는 null 반환:  
+무의식적으로 할 수 있는 null 반환:
   - 오류 처리를 논하는 장이기에, 우리가 흔히 저지르는 바람에 오류를 유발하는 "행위"도 언급해야 한다 생각한다.
   - 애플리케이션 구축 과정에서 우리가 무의식적으로 null을 반환하는 시스템을 구현하는 것을 의미.  
 ````
@@ -534,16 +538,16 @@ public class PerDiemMealExpenses implements MealExpenses {
 ```java
 // Bad
 public void regsiterItem(Item item) {
-  if (item != null) {
-    ItemRegistry registry = peristentStore.getItemRegistry(); // null or data
-
-    if (registry != null) {
-      Item existing = registry.getItem(item.getId()); // null or data
-
-        if (existing.getBillingPeriod().hasReatailOwner()) {
-          existing.register(item);
-        }
-    }
+  if(item != null) {
+      ItemRegistry registry = peristentStore.getItemRegistry(); // null or data
+        
+      if(registry != null) {
+          Item existing = registry.getItem(item.getId()); // null or data
+  
+          if(existing.getBillingPeriod().hasReatailOwner()) {
+              existing.register(item);
+          }
+      }
   }
 }
 ```
@@ -575,10 +579,10 @@ public void regsiterItem(Item item) {
 int totalPay = 0;
 List<Employee> employees = getEmployees();
 
-if (employees != null) {
-  for(Employee employee : employees) {
-    totalPay += employee.getPay();
-  }
+if(employees != null) {
+    for (Employee employee : employees) {
+        totalPay += employee.getPay();
+    }
 }
 ```
 
@@ -588,13 +592,13 @@ int totalPay = 0;
 List<Employee> employees = getEmployees();
 
 for (Employee employee : employees) {
-  totalPay += employee.getPay();
+    totalPay += employee.getPay();
 }
 
 public List<Employee> getEmployees() {
-  if (..if no staff..) {
-    return Collections.emptyList(); // 특수 사례 객체 - 빈 List 객체를 반환  
-  }
+    if( ..if no staff.. ) {
+        return Collections.emptyList(); // 특수 사례 객체 - 빈 List 객체를 반환  
+    }
 }
 ````
 
@@ -615,22 +619,22 @@ public List<Employee> getEmployees() {
 // Basic
 public class MetricsCalculator {
 
-  public double xProjection(Point p1, Point p2) {
-    return (p2.x - p1.x) * 1.5;
-  }
+    public double xProjection(Point p1, Point p2) {
+        return (p2.x - p1.x) * 1.5;
+    }
   ...
 }
 ```
 
 ```java
 public static void main(String[]args) {
-  MetricsCalculator calculator = new MetricsCalculator(); // Create Object
-  calculator.xProjection(null,new Point(12,13)); // Call function xProjection
+    MetricsCalculator calculator = new MetricsCalculator(); // Create Object
+    calculator.xProjection(null, new Point(12,13)); // Call function xProjection
 }
 ```
 
 - 위 코드처럼 첫 번째 인수 값에 **null**을 전달한다면 어떻게 될까?
-  - **`NullPointerException 발생!`**
+    - **`NullPointerException 발생!`**
 
 ### Step II - 두 지점 사이의 거리 계산 : 예외 유형 던지기
 
@@ -638,16 +642,15 @@ public static void main(String[]args) {
 // Handle Exception
 public class MetricsCalculator {
 
-  public double xProjection(Point p1, Point p2) {
+    public double xProjection(Point p1, Point p2) {
 
-    if (p1 == null || p2 == null) {
-      throw InvalidArgumentException(
-          "Invalid argument for MetricsCalculator.xProjection"); // Throw Current Exception
+        if (p1 == null || p2 == null) {
+            throw InvalidArgumentException("Invalid argument for MetricsCalculator.xProjection"); // Throw Current Exception
+        }
+
+        return (p2.x - p1.x) * 1.5;
     }
-
-    return (p2.x - p1.x) * 1.5;
-  }
-  ...
+    ...
 }
 ```
 
@@ -660,11 +663,11 @@ public class MetricsCalculator {
 // Use Assert 
 public class MetricsCalculator {
 
-  public double xProjection(Point p1, Point p2) {
-    assert p1 != null : "p1 should not be null";
-    assert p2 != null : "p2 should not be null";
-    return (p2.x - p1.x) * 1.5;
-  }
+    public double xProjection(Point p1, Point p2) {
+        assert p1 != null : "p1 should not be null";
+        assert p2 != null : "p2 should not be null";
+        return (p2.x - p1.x) * 1.5;
+    }
 ...
 }
 ```
@@ -676,33 +679,96 @@ public class MetricsCalculator {
 ```java
 public class AssertTest {
 
-  public static void main(String[] args) {
-    Scanner sc = new Scanner(System.in);
-    int num1 = sc.nextInt();
-    int num2 = sc.nextInt();
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int num1 = sc.nextInt();
+        int num2 = sc.nextInt();
 
-    System.out.println("result = " + calculator(num1, num2)); // 결과 출력
-  }
+        System.out.println("result = " + calculator(num1, num2)); // 결과 출력
+    }
 
-  public static int calculator(int num1, int num2) {
-    assert num1 > 0 : "a is less than 0";
-    assert num2 > 0 : "b is less than 0";
-    return num1 + num2;
-  }
+    public static int calculator(int num1, int num2) {
+        assert num1 > 0 : "a is less than 0";
+        assert num2 > 0 : "b is less than 0";
+        return num1 + num2;
+    }
 }
 ```
 
 - 자바 assert문 사용.
 - 예외가 발생하면 아래와 같은 형태로 **Exception**을 발생 시킨다.
 
-## 스프링 전역 예외 처리 
+## 스프링 전역 예외 처리
 
 ```yaml
 Spring Framework 3.2부터 @ControllerAdvice가 나옴:
-  - 특정 컨트롤러에 종속되지 않은 전역 예외 처리 로직 자성 가능. 
+  - 각각의 컨트롤러마다 예외 처리 어노테이션을 사용하여 처리.
+  - 특정 컨트롤러에 종속되지 않은 전역 예외 처리 로직 작성 가능.
 ```
 
-### 예외 처리 코드 작성
+### 단일 예외 처리
+
+```java
+@Slf4j
+@RestController
+@RequestMapping("/api")
+public class BoardAPIController {
+    
+    @Autowired
+    private BoardService boardService;
+
+    @ExceptionHandler(CommonException.class)
+    @GetMapping("/board/getBoardList")
+    public Page<BoardDTO> getBoardList(
+            @PageableDefault(size = 10, sort = "createdDate") Pageable pageable,
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) String content) {
+        
+        Page<BoardDTO> boardDTO = 
+                StringUtils.isBlank(title) || StringUtils.isBlank(content) ?
+                      boardService.getBoardList(pageable) :
+                      boardService.getBoardList(pageable, title, content);
+        
+        log.debug("boardDTO = {} ", boardDTO.getSize());
+        return boardDTO;
+    }
+    ....
+}
+```
+
+- 각각의 컨트롤러마다 `@ExceptionHandler(CommonException.class)`를 사용하여 예외 처리를 수행한다.
+
+```java
+@Slf4j
+@RestController
+@RequestMapping("/api")
+public class ApprovalController {
+
+    ...
+
+    @ExceptionHandler(CommonException.class)
+    @GetMapping("/approval")
+    public String getUserPayments(...) {
+        ...
+    }
+
+    @ExceptionHandler(RuntimeException.class)
+    @PutMapping("/approval")
+    public String savePayment(...) {
+          ...
+    }
+    ... 
+}
+```
+
+- <u>만약 컨트롤러가 **1개**가 아닐 경우?</u>
+- 각각의 컨트롤러마다 일일이 **@ExceptionHandler**(에러.class)를 작성한다?
+  - ApprovalController
+  - BoardController
+  - UserController
+  - AdminController...
+
+### 공통 예외 처리
 
 ```java
 // 1. CommonExceptionEntity 생성
@@ -715,40 +781,43 @@ public class CommonExceptionEntity {
 
     @Builder
     public CommonExceptionEntity(String errorCode, String errorMessage) {
-      this.errorCode = errorCode;
-      this.errorMessage = errorMessage;
+        this.errorCode = errorCode;
+        this.errorMessage = errorMessage;
     }
 }
 ```
+
 ```java
 // 2. ExceptionEnum 생성
 @Getter
 @ToString
 public enum ExceptionEnum {
-  RUNTIME_EXCEPTION(HttpStatus.BAD_REQUEST, "E001"),
-  INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E002"),
-  ;
+    RUNTIME_EXCEPTION(HttpStatus.BAD_REQUEST, "E001"),
+    INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E002"),
+    ;
 
-  private final HttpStatus status;
-  private final String code;
-  private String message;
+    private final HttpStatus status;
+    private final String code;
+    private String message;
 
-  ExceptionEnum(HttpStatus status, String code) {
-    this.status = status;
-    this.code = code;
-  }
+    ExceptionEnum(HttpStatus status, String code) {
+        this.status = status;
+        this.code = code;
+    }
 
-  ExceptionEnum(HttpStatus status, String code, String message) {
-    this.status = status;
-    this.code = code;
-    this.message = message;
-  }
+    ExceptionEnum(HttpStatus status, String code, String message) {
+        this.status = status;
+        this.code = code;
+        this.message = message;
+    }
 }
 ```
+
 ```java
 // Custom Exception
 @Getter
 public class CommonException extends RuntimeException {
+
     private ExceptionEnum error;
 
     public CommonException(ExceptionEnum error) {
@@ -756,6 +825,7 @@ public class CommonException extends RuntimeException {
     }
 }
 ```
+
 ```java
 // Handling All(Controller) Exception
 @RestControllerAdvice
@@ -766,7 +836,8 @@ public class ApiExceptionAdvice {
      *  Handle CommonException
      */
     @ExceptionHandler({CommonException.class})
-    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request, final CommonException e) {
+    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request,
+            final CommonException e) {
         log.debug("=> ApiException!");
 
         return ResponseEntity
@@ -781,7 +852,8 @@ public class ApiExceptionAdvice {
      *  Handle RuntimeException
      */
     @ExceptionHandler({RuntimeException.class})
-    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request, final RuntimeException e) {
+    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request,
+            final RuntimeException e) {
         log.debug("=> RuntimeException");
 
         e.printStackTrace();
@@ -797,7 +869,8 @@ public class ApiExceptionAdvice {
      *  Handle Exception
      */
     @ExceptionHandler({Exception.class})
-    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request, final Exception e) {
+    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request,
+            final Exception e) {
         log.debug("=> Exception");
 
         e.printStackTrace();
@@ -811,7 +884,8 @@ public class ApiExceptionAdvice {
 }
 ```
 
-- 스프링 공통 예외 처리 코드 작성 
+- 스프링 **공통 예외 처리** 코드.
+- **하나의 컨트롤러**(@Controller)에서 예외 처리 한 부분을 공통 모듈을 생성하여 처리한다.
 
 ## 결론
 
