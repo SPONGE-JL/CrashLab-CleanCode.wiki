@@ -86,12 +86,18 @@ public class DeviceController {
   }
 
   private void tryToShutDown() throws DeviceShutDownError {
-    DeviceHandle handle = getHandle(DEV1);
+    DeviceHandle handle = getHandle(DEV1); // 디바이스 상태 점검
     DeviceRecord record = retrieveDeviceRecord(handle);
 
     pauseDevice(handle);
     clearDeviceWorkQueue(handle);
     closeDevice(handle);
+  }
+  
+  private DeviceHandle getHandle(DeviceId id) {
+    ...
+    throw new DeviceShutDownError("Invalid handle for: " + id.toString());
+    ...
   }
 }
 ```
@@ -183,7 +189,7 @@ public class ThrowsTest {
 }
 ```
 
-- 현재 메서드를 기준으로 자신을 호출한 상위 메서드로 [Exception](https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/eaf758ed4261f95bab34760928e72847e9c3becc/Chapter07-ErrorHandling/images/classNotFound.png)을 발생 시킨다.
+- 현재 메서드를 기준으로 자신을 호출한 상위 메서드로 [Exception](./images/classNotFound.png)을 발생 시킨다.
 - `throws` 키워드를 사용하는 메서드를 호출한 상위 메서드에게 에러 처리에 대한 책임을 전가한다.
 
 ## Try-Catch-Finally 문부터 작성하라
@@ -309,8 +315,7 @@ class HandleCheckedException {
   }
 
   public void test03() throws IOException {
-    FileInputStream fst = new FileInputStream(
-        new File("/Users/youngminkim/Desktop/Images/naver2.png"));
+    FileInputStream fst = new FileInputStream(new File("/Users/youngminkim/Desktop/Images/naver2.png"));
     FileOutputStream fos = null;
     int cnt = 0;
 
@@ -350,12 +355,27 @@ public class CheckException {
 - **애플리케이션이 로깅 기능**을 사용 한다면 catch 블록에서 오류를 기록하도록 **충분한 정보**를 넘겨준다.
 
 ### Step I - 예외 발생 시 로그 작성
-
 ```java
-try{
+// Bad
+try {
   process(url);
-}catch(IOException e){
-  log.debug("Fail to call API = "+url,e);
+} catch(IOException e) {
+  // 공란
+}
+
+// Bad
+try {
+  process(url);  
+} catch(IOException e) {
+  e.printStackTrace();
+}
+```
+```java
+// Good
+try {
+  process(url);
+} catch(IOException e) {
+  log.debug("Fail to call API = " + url,e);
 }
 ```
 
@@ -475,17 +495,17 @@ public class ConnectACMEPortAPI {
 ```java
 // Bad
 try {
-  MealExpenses expenses=expensesReportDAO.getMeals(employee.getID());
-  m_total+=expenses.getTotal();
+  MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
+  m_total += expenses.getTotal();
 } catch(MealExpensesNotFound e) {
-  m_total+=getMealPerDiem();
+  m_total += getMealPerDiem();
 }
 ```
 
 ```java
 // Good
-MealExpenses expenses=expensesReportDAO.getMeals(employee.getID());
-m_total+=expenses.getTotal();
+MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
+m_total += expenses.getTotal();
 ...
 
 public class PerDiemMealExpenses implements MealExpenses {
@@ -514,11 +534,11 @@ public class PerDiemMealExpenses implements MealExpenses {
 ```java
 // Bad
 public void regsiterItem(Item item) {
-  if (item!=null) {
-    ItemRegistry registry=peristentStore.getItemRegistry(); // null or data
+  if (item != null) {
+    ItemRegistry registry = peristentStore.getItemRegistry(); // null or data
 
-    if (registry!=null) {
-      Item existing=registry.getItem(item.getId()); // null or data
+    if (registry != null) {
+      Item existing = registry.getItem(item.getId()); // null or data
 
         if (existing.getBillingPeriod().hasReatailOwner()) {
           existing.register(item);
@@ -552,23 +572,23 @@ public void regsiterItem(Item item) {
 
 ```java
 // Bad
-int totalPay=0;
-List<Employee> employees=getEmployees();
+int totalPay = 0;
+List<Employee> employees = getEmployees();
 
-if (employees!=null) {
-  for(Employee employee:employees){
-    totalPay+=employee.getPay();
+if (employees != null) {
+  for(Employee employee : employees) {
+    totalPay += employee.getPay();
   }
 }
 ```
 
 ````java
 // Good
-int totalPay=0;
-List<Employee> employees=getEmployees();
+int totalPay = 0;
+List<Employee> employees = getEmployees();
 
-for (Employee employee:employees) {
-  totalPay+=employee.getPay();
+for (Employee employee : employees) {
+  totalPay += employee.getPay();
 }
 
 public List<Employee> getEmployees() {
@@ -675,6 +695,124 @@ public class AssertTest {
 - 자바 assert문 사용.
 - 예외가 발생하면 아래와 같은 형태로 **Exception**을 발생 시킨다.
 
+## 스프링 전역 예외 처리 
+
+```yaml
+Spring Framework 3.2부터 @ControllerAdvice가 나옴:
+  - 특정 컨트롤러에 종속되지 않은 전역 예외 처리 로직 자성 가능. 
+```
+
+### 예외 처리 코드 작성
+
+```java
+// 1. CommonExceptionEntity 생성
+@Getter
+@ToString
+public class CommonExceptionEntity {
+
+    private String errorCode;
+    private String errorMessage;
+
+    @Builder
+    public CommonExceptionEntity(String errorCode, String errorMessage) {
+      this.errorCode = errorCode;
+      this.errorMessage = errorMessage;
+    }
+}
+```
+```java
+// 2. ExceptionEnum 생성
+@Getter
+@ToString
+public enum ExceptionEnum {
+  RUNTIME_EXCEPTION(HttpStatus.BAD_REQUEST, "E001"),
+  INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E002"),
+  ;
+
+  private final HttpStatus status;
+  private final String code;
+  private String message;
+
+  ExceptionEnum(HttpStatus status, String code) {
+    this.status = status;
+    this.code = code;
+  }
+
+  ExceptionEnum(HttpStatus status, String code, String message) {
+    this.status = status;
+    this.code = code;
+    this.message = message;
+  }
+}
+```
+```java
+// Custom Exception
+@Getter
+public class CommonException extends RuntimeException {
+    private ExceptionEnum error;
+
+    public CommonException(ExceptionEnum error) {
+        this.error = error;
+    }
+}
+```
+```java
+// Handling All(Controller) Exception
+@RestControllerAdvice
+@Slf4j
+public class ApiExceptionAdvice {
+
+    /**
+     *  Handle CommonException
+     */
+    @ExceptionHandler({CommonException.class})
+    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request, final CommonException e) {
+        log.debug("=> ApiException!");
+
+        return ResponseEntity
+                .status(e.getError().getStatus())
+                .body(CommonExceptionEntity.builder()
+                        .errorCode(e.getError().getCode())
+                        .errorMessage(e.getError().getMessage())
+                        .build());
+    }
+
+    /**
+     *  Handle RuntimeException
+     */
+    @ExceptionHandler({RuntimeException.class})
+    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request, final RuntimeException e) {
+        log.debug("=> RuntimeException");
+
+        e.printStackTrace();
+        return ResponseEntity
+                .status(ExceptionEnum.RUNTIME_EXCEPTION.getStatus())
+                .body(CommonExceptionEntity.builder()
+                        .errorCode(ExceptionEnum.RUNTIME_EXCEPTION.getCode())
+                        .errorMessage(e.getMessage())
+                        .build());
+    }
+
+    /**
+     *  Handle Exception
+     */
+    @ExceptionHandler({Exception.class})
+    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request, final Exception e) {
+        log.debug("=> Exception");
+
+        e.printStackTrace();
+        return ResponseEntity
+                .status(ExceptionEnum.INTERNAL_SERVER_ERROR.getStatus())
+                .body(CommonExceptionEntity.builder()
+                        .errorCode(ExceptionEnum.INTERNAL_SERVER_ERROR.getCode())
+                        .errorMessage(e.getMessage())
+                        .build());
+    }
+}
+```
+
+- 스프링 공통 예외 처리 코드 작성 
+
 ## 결론
 
 - 깨끗한 코드는 가독성이 높아야하며 안정성 역시 높아야 한다.
@@ -685,6 +823,7 @@ public class AssertTest {
 
 **참고 자료**
 
-- [Exception 처리 방법](https://www.slipp.net/questions/350)
-- [백기선님 스타디 - 예외 처리](https://blog.baesangwoo.dev/posts/java-livestudy-9week/)
+- [좋은 Exception 처리](https://www.slipp.net/questions/350)
+- [백기선님 스타디 (예외 처리)](https://blog.baesangwoo.dev/posts/java-livestudy-9week/)
 - [throws와 throw의 차이](https://wonyong-jang.github.io/java/2020/07/27/Java-throws-throw.html)
+- [스프링 전역 예외 처리 코드](https://github.com/ym1085/Community-Site/blob/master/src/main/java/com/crashboard/SpringBootCrashboardProject/common/response/CommonExceptionEntity.java#L9)
