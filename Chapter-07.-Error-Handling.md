@@ -51,7 +51,7 @@ public class DeviceController {
         if (handle != DeviceHand.INVALID) {
             retrieveDeviceRecord(handle); // Save device status to record field
 
-            if (record.getStatus() == DEVICE_SUSPENDED) { // Shut down if device is not paused
+            if (record.getStatus() != DEVICE_SUSPENDED) { // Shut down if device is not paused
                 pauseDevice(handle);
                 clearDeviceWorkQueue(handle);
                 closeDevice(handle);
