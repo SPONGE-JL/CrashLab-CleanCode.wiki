@@ -283,7 +283,7 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
 |---|---|---|
 |처리 여부|**`반드시 예외 처리를 해야함`**|명시적인 처리를 강제하지 않음|
 |확인 시점|컴파일 단계(Compile)|실행 단계(Runtime)|
-|예외 발생시 트랜잭션 처리|Roll-back 하지 않음|Roll-back 함|
+|예외 발생시 트랜잭션 처리|Rollback 안됨|Roll-back 함|
 |대표 예외 종류|Runtime Exception 을 제외한 모든 예외|Runtime Exception 하위 예외|
 
 ### Checked Exception
