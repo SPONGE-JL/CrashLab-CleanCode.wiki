@@ -828,36 +828,36 @@ import org.springframework.http.HttpStatus;
 //@Getter
 @ToString
 public enum ExceptionEnum {
-  RUNTIME_EXCEPTION(HttpStatus.BAD_REQUEST, "E001"),
-  INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E002"),
-  ;
+    RUNTIME_EXCEPTION(HttpStatus.BAD_REQUEST, "E001"),
+    INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E002"),
+    ;
 
-  private final HttpStatus status;
-  private final String code;
-  private String message;
+    private final HttpStatus status;
+    private final String code;
+    private String message;
 
-  ExceptionEnum(HttpStatus status, String code) {
-    this.status = status;
-    this.code = code;
-  }
+    ExceptionEnum(HttpStatus status, String code) {
+        this.status = status;
+        this.code = code;
+    }
 
-  ExceptionEnum(HttpStatus status, String code, String message) {
-    this.status = status;
-    this.code = code;
-    this.message = message;
-  }
+    ExceptionEnum(HttpStatus status, String code, String message) {
+        this.status = status;
+        this.code = code;
+        this.message = message;
+    }
 
-  public HttpStatus getStatus() {
-    return status;
-  }
+    public HttpStatus getStatus() {
+        return status;
+    } 
 
-  public String getCode() {
-    return code;
-  }
+    public String getCode() {
+        return code;
+    }
 
-  public String getMessage() {
-    return message;
-  }
+    public String getMessage() {
+        return message;
+    }
 }
 
 ```
