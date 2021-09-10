@@ -899,11 +899,11 @@ public class ApiExceptionAdvice {
      */
     @ExceptionHandler( value = { CustomException.class } )
     public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final CustomException e) {
-      log.debug("🚀 CommonException e.getError().getStatus() = {} ", e.getError().getStatus());
-      log.debug("🚀 CommonException e.getError().getCode() = {} ", e.getError().getCode());
-      log.debug("🚀 CommonException e.getError().getMessage() = {} ", e.getError().getMessage());
+        log.debug("🚀 CommonException e.getError().getStatus() = {} ", e.getError().getStatus());
+        log.debug("🚀 CommonException e.getError().getCode() = {} ", e.getError().getCode());
+        log.debug("🚀 CommonException e.getError().getMessage() = {} ", e.getError().getMessage());
   
-      return ResponseEntity
+        return ResponseEntity
               .status(e.getError().getStatus())
               .body(ErrorResponse.builder()
                       .errorCode(e.getError().getCode())
@@ -916,12 +916,12 @@ public class ApiExceptionAdvice {
      */
     @ExceptionHandler( value = { RuntimeException.class } )
     public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final RuntimeException e) {
-      log.debug("🚀 RuntimeException e.getMessage() = {} ", e.getMessage());
-      log.debug("ExceptionEnum.RUNTIME_EXCEPTION.getStatus() = {} ", ErrorCode.RUNTIME_EXCEPTION.getStatus());
-      log.debug("ExceptionEnum.RUNTIME_EXCEPTION.getCode() = {} ", ErrorCode.RUNTIME_EXCEPTION.getCode());
+        log.debug("🚀 RuntimeException e.getMessage() = {} ", e.getMessage());
+        log.debug("ExceptionEnum.RUNTIME_EXCEPTION.getStatus() = {} ", ErrorCode.RUNTIME_EXCEPTION.getStatus());
+        log.debug("ExceptionEnum.RUNTIME_EXCEPTION.getCode() = {} ", ErrorCode.RUNTIME_EXCEPTION.getCode());
   
-      //e.printStackTrace();
-      return ResponseEntity
+        //e.printStackTrace();
+        return ResponseEntity
               .status(ErrorCode.RUNTIME_EXCEPTION.getStatus())
               .body(ErrorResponse.builder()
                       .errorCode(ErrorCode.RUNTIME_EXCEPTION.getCode())
@@ -934,12 +934,12 @@ public class ApiExceptionAdvice {
      */
     @ExceptionHandler( value = { Exception.class } )
     public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final Exception e) {
-      log.debug("🚀 Exception e.getMessage() = {} ", e.getMessage());
-      log.debug("ExceptionEnum.INTERNAL_SERVER_ERROR.getStatus() = {} ", ErrorCode.INTERNAL_SERVER_ERROR.getStatus());
-      log.debug("ExceptionEnum.INTERNAL_SERVER_ERROR.getCode() = {} ", ErrorCode.INTERNAL_SERVER_ERROR.getCode());
+        log.debug("🚀 Exception e.getMessage() = {} ", e.getMessage());
+        log.debug("ExceptionEnum.INTERNAL_SERVER_ERROR.getStatus() = {} ", ErrorCode.INTERNAL_SERVER_ERROR.getStatus());
+        log.debug("ExceptionEnum.INTERNAL_SERVER_ERROR.getCode() = {} ", ErrorCode.INTERNAL_SERVER_ERROR.getCode());
   
-      //e.printStackTrace();
-      return ResponseEntity
+        //e.printStackTrace();
+        return ResponseEntity
               .status(ErrorCode.INTERNAL_SERVER_ERROR.getStatus())
               .body(ErrorResponse.builder()
                       .errorCode(ErrorCode.INTERNAL_SERVER_ERROR.getCode())
