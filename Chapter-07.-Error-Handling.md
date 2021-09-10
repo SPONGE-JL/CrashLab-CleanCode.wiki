@@ -729,7 +729,7 @@ public class BoardAPIController {
     @Autowired
     private BoardService boardService;
 
-    @ExceptionHandler(CommonException.class)
+    @ExceptionHandler(CustomException.class)
     @GetMapping("/board/getBoardList")
     public Page<BoardDTO> getBoardList(
             @PageableDefault(size = 10, sort = "createdDate") Pageable pageable,
@@ -748,7 +748,7 @@ public class BoardAPIController {
 }
 ```
 
-- 각각의 컨트롤러마다 `@ExceptionHandler(CommonException.class)`를 사용하여 예외 처리를 수행한다.
+- 각각의 컨트롤러마다 `@ExceptionHandler(CustomException.class)`를 사용하여 예외 처리를 수행한다.
 
 ```java
 @Slf4j
@@ -763,7 +763,7 @@ public class ApprovalController {
      * 유저 경비 출력
      * @return
      */
-    @ExceptionHandler(CommonException.class)
+    @ExceptionHandler(CustomException.class)
     @GetMapping("/approval/getUserPayment")
     public String getUserPayments(...) {
         ...
@@ -792,24 +792,18 @@ public class ApprovalController {
 
 ### 공통 예외 처리
 
-#### CommonExceptionEntity 생성
+#### ErrorResponse 생성
 
 ```java
-package com.crashboard.SpringBootCrashboardProject.common.response;
-
-import lombok.Builder;
-import lombok.Getter;
-import lombok.ToString;
-
 @Getter
 @ToString
-public class CommonExceptionEntity {
-
-    private String errorCode;
-    private String errorMessage;
+public class ErrorResponse {
+    private final LocalDateTime timestamp = LocalDateTime.now();
+    private final String errorCode;
+    private final String errorMessage;
 
     @Builder
-    public CommonExceptionEntity(String errorCode, String errorMessage) {
+    public ErrorResponse(String errorCode, String errorMessage) {
         this.errorCode = errorCode;
         this.errorMessage = errorMessage;
     }
@@ -819,71 +813,44 @@ public class CommonExceptionEntity {
 #### ExceptionEnum 생성
 
 ```java
-package com.crashboard.SpringBootCrashboardProject.common.enums;
-
-import lombok.Getter;
-import lombok.ToString;
-import org.springframework.http.HttpStatus;
-
-//@Getter
+@Getter
 @ToString
-public enum ExceptionEnum {
+//@AllArgsConstructor
+public enum ErrorCode {
     RUNTIME_EXCEPTION(HttpStatus.BAD_REQUEST, "E001"),
+
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E002"),
+
     ;
 
     private final HttpStatus status;
     private final String code;
     private String message;
 
-    ExceptionEnum(HttpStatus status, String code) {
+    ErrorCode(HttpStatus status, String code) {
         this.status = status;
         this.code = code;
     }
 
-    ExceptionEnum(HttpStatus status, String code, String message) {
+    ErrorCode(HttpStatus status, String code, String message) {
         this.status = status;
         this.code = code;
         this.message = message;
     }
-
-    public HttpStatus getStatus() {
-        return status;
-    } 
-
-    public String getCode() {
-        return code;
-    }
-
-    public String getMessage() {
-        return message;
-    }
 }
-
 ```
 
 #### Custom Exception 생성
 
 ```java
-package com.crashboard.SpringBootCrashboardProject.common.response;
+@Getter
+public class CustomException extends RuntimeException {
+    private ErrorCode error;
 
-import com.crashboard.SpringBootCrashboardProject.common.enums.ExceptionEnum;
-import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
-
-//@Getter
-public class CommonException extends RuntimeException { 
-    private ExceptionEnum error;
-
-    public CommonException(ExceptionEnum error) {
+    public CustomException(ErrorCode error) {
         this.error = error;
     }
-
-    public ExceptionEnum getError() {
-        return error;
-    }
 }
-
 ```
 
 #### ExceptionAdvice 생성
@@ -899,16 +866,16 @@ public class ApiExceptionAdvice {
      */
     @ExceptionHandler( value = { CustomException.class } )
     public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final CustomException e) {
-        log.debug("🚀 CommonException e.getError().getStatus() = {} ", e.getError().getStatus());
-        log.debug("🚀 CommonException e.getError().getCode() = {} ", e.getError().getCode());
-        log.debug("🚀 CommonException e.getError().getMessage() = {} ", e.getError().getMessage());
-  
+        log.debug("🚀 CustomException e.getError().getStatus() = {} ", e.getError().getStatus());
+        log.debug("🚀 CustomException e.getError().getCode() = {} ", e.getError().getCode());
+        log.debug("🚀 CustomException e.getError().getMessage() = {} ", e.getError().getMessage());
+
         return ResponseEntity
-              .status(e.getError().getStatus())
-              .body(ErrorResponse.builder()
-                      .errorCode(e.getError().getCode())
-                      .errorMessage(e.getError().getMessage())
-                      .build());
+                .status(e.getError().getStatus())
+                .body(ErrorResponse.builder()
+                        .errorCode(e.getError().getCode())
+                        .errorMessage(e.getError().getMessage())
+                        .build());
     }
 
     /**
@@ -919,14 +886,14 @@ public class ApiExceptionAdvice {
         log.debug("🚀 RuntimeException e.getMessage() = {} ", e.getMessage());
         log.debug("ExceptionEnum.RUNTIME_EXCEPTION.getStatus() = {} ", ErrorCode.RUNTIME_EXCEPTION.getStatus());
         log.debug("ExceptionEnum.RUNTIME_EXCEPTION.getCode() = {} ", ErrorCode.RUNTIME_EXCEPTION.getCode());
-  
+
         //e.printStackTrace();
         return ResponseEntity
-              .status(ErrorCode.RUNTIME_EXCEPTION.getStatus())
-              .body(ErrorResponse.builder()
-                      .errorCode(ErrorCode.RUNTIME_EXCEPTION.getCode())
-                      .errorMessage(e.getMessage())
-                      .build());
+                .status(ErrorCode.RUNTIME_EXCEPTION.getStatus())
+                .body(ErrorResponse.builder()
+                        .errorCode(ErrorCode.RUNTIME_EXCEPTION.getCode())
+                        .errorMessage(e.getMessage())
+                        .build());
     }
 
     /**
@@ -937,14 +904,14 @@ public class ApiExceptionAdvice {
         log.debug("🚀 Exception e.getMessage() = {} ", e.getMessage());
         log.debug("ExceptionEnum.INTERNAL_SERVER_ERROR.getStatus() = {} ", ErrorCode.INTERNAL_SERVER_ERROR.getStatus());
         log.debug("ExceptionEnum.INTERNAL_SERVER_ERROR.getCode() = {} ", ErrorCode.INTERNAL_SERVER_ERROR.getCode());
-  
+
         //e.printStackTrace();
         return ResponseEntity
-              .status(ErrorCode.INTERNAL_SERVER_ERROR.getStatus())
-              .body(ErrorResponse.builder()
-                      .errorCode(ErrorCode.INTERNAL_SERVER_ERROR.getCode())
-                      .errorMessage(e.getMessage())
-                      .build());
+                .status(ErrorCode.INTERNAL_SERVER_ERROR.getStatus())
+                .body(ErrorResponse.builder()
+                        .errorCode(ErrorCode.INTERNAL_SERVER_ERROR.getCode())
+                        .errorMessage(e.getMessage())
+                        .build());
     }
 }
 ```
