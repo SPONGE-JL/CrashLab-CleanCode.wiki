@@ -34,8 +34,8 @@
 왜 오류 코드보다 예외 사용을 지향해야 하는가?:
   - 얼마 전까지만 해도 예외를 지원하지 않는 프로그래밍 언어가 많았다.
   - 예외를 지원하지 않는 언어는 "오류를 처리하고 보고하는 방법이 제한적이다."
-    - "오류 플래그" 설정
-    - 호출자에게 "오류 코드" 반환
+  - "오류 플래그" 설정
+  - 호출자에게 "오류 코드" 반환
 ```
 
 ### Step I - 논리와 오류 처리 코드가 뒤섞임
@@ -216,7 +216,8 @@ Try-Catch-Finally?:
 public void retrieveSectionShouldThrowOnInvalidFileName() {
     sectionStore.retrieveSection("invalid - file");
 }
-
+```
+```java
 public List<RecordedGrip> retrieveSection(String sectionName) {
     // This Line : 예외 발생을 위해 해당 라인에서의 어떠한 제스처가 필요함
     return new ArrayList<RecordedGrip>();
@@ -233,7 +234,7 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
     try {
         FileInputStream fis = new FileInputStream(sectionName);
     } catch (Exception e) {
-        throw new StorageException("retrieval error = ",e);
+        throw new StorageException("retrieval error = ", e);
     }
     
     return new ArrayList<RecordedGrip>();
@@ -277,14 +278,14 @@ public List<RecordedGrip> retrieveSection(String sectionName) {
 
 ### 미확인 예외 vs 확인된 예외
 
-<img width="70%" height="100%" alt="try~catch 이미지" src="https://github.com/SPONGE-JL/CrashLab-CleanCode/blob/eaf758ed4261f95bab34760928e72847e9c3becc/Chapter07-ErrorHandling/images/exception.png">
+<img width="691" alt="ckException" src="https://user-images.githubusercontent.com/53969142/132612726-f1f8e25e-486d-4014-89dc-620399b81570.png">
 
 | | Checked Exception | Unchecked Exception|
 |---|---|---|
 |처리 여부|**`반드시 예외 처리를 해야함`**|명시적인 처리를 강제하지 않음|
 |확인 시점|컴파일 단계(Compile)|실행 단계(Runtime)|
-|예외 발생시 트랜잭션 처리|Rollback 안됨|Roll-back 함|
-|대표 예외 종류|Runtime Exception 을 제외한 모든 예외|Runtime Exception 하위 예외|
+|예외 발생시 트랜잭션 처리|`Roll-back 안됨`|Roll-back 함|
+|대표 Exception|IOException, SQLException|NullPointerException, IllegalArgumentException|
 
 ### Checked Exception
 
@@ -498,19 +499,24 @@ public class ConnectACMEPortAPI {
 
 ```java
 // Bad
-try {
-    MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
-    m_total += expenses.getTotal();
-} catch (MealExpensesNotFound e) {
-    m_total += getMealPerDiem();
+public String getTotalExpenses(Employee employee) {
+    try {
+        MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
+        m_total += expenses.getTotal();
+    } catch(MealExpensesNotFound e){
+        m_total += getMealPerDiem();
+    }
 }
 ```
 
 ```java
 // Good
-MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
-m_total += expenses.getTotal();
-
+public String getTotalExpenses(Employee employee) {
+    MealExpenses expenses = expensesReportDAO.getMeals(employee.getID());
+    m_total += expenses.getTotal();
+}
+```
+```java
 public class PerDiemMealExpenses implements MealExpenses {
 
     public int getTotal() {
@@ -576,34 +582,40 @@ public void regsiterItem(Item item) {
 
 ```java
 // Bad
-int totalPay = 0;
-List<Employee> employees = getEmployees();
+public void addTotalPay() {
+    int totalPay = 0;
+    List<Employee> employees = getEmployees();
+  
+    if(employees != null) {
+        for(Employee employee : employees) {
+            totalPay += employee.getPay();
+        }
+    }    
+}
+```
+```java
+// Good
+public void addTotalPay() {
+    int totalPay = 0;
+    List<Employee> employees = getEmployees();
 
-if(employees != null) {
-    for (Employee employee : employees) {
+    for(Employee employee : employees) {
         totalPay += employee.getPay();
     }
 }
 ```
-
-````java
-// Good
-int totalPay = 0;
-List<Employee> employees = getEmployees();
-
-for (Employee employee : employees) {
-    totalPay += employee.getPay();
-}
-
+```java
 public List<Employee> getEmployees() {
-    if( ..if no staff.. ) {
+    List<Employee> employeeList = employeeDAO.getEmployees(); // Get Data from DB
+    if(null == employeeList) {
         return Collections.emptyList(); // 특수 사례 객체 - 빈 List 객체를 반환  
     }
+    return employeeList;
 }
-````
+```
 
-- getEmployees()는 null도 반환 한다. 하지만 굳이 null을 반환할 필요가 있는가?
-- getEmployees()를 조금 수정하여 특수 사례 객체 (Collections.emptyList()) 를 반환한다.
+- `getEmployees()`는 `null`도 반환 한다. <u>하지만 굳이 null을 반환할 필요가 있는가?</u>
+- `getEmployees()`를 조금 수정하여 `특수 사례 객체`(Collections.emptyList())를 반환한다.
 
 ## null을 전달하지 마라
 
@@ -622,12 +634,12 @@ public class MetricsCalculator {
     public double xProjection(Point p1, Point p2) {
         return (p2.x - p1.x) * 1.5;
     }
-  ...
+    ...
 }
 ```
 
 ```java
-public static void main(String[]args) {
+public static void main(String[] args) {
     MetricsCalculator calculator = new MetricsCalculator(); // Create Object
     calculator.xProjection(null, new Point(12,13)); // Call function xProjection
 }
@@ -695,8 +707,8 @@ public class AssertTest {
 }
 ```
 
-- 자바 assert문 사용.
-- 예외가 발생하면 아래와 같은 형태로 **Exception**을 발생 시킨다.
+- 자바 `assert문` 사용.
+- 예외가 발생하면 `Exception`을 발생 시킨다.
 
 ## 스프링 전역 예외 처리
 
@@ -744,16 +756,25 @@ public class BoardAPIController {
 @RequestMapping("/api")
 public class ApprovalController {
 
-    ...
+    @Autowired
+    private ApprovalService approvalService;
 
+    /**
+     * 유저 경비 출력
+     * @return
+     */
     @ExceptionHandler(CommonException.class)
-    @GetMapping("/approval")
+    @GetMapping("/approval/getUserPayment")
     public String getUserPayments(...) {
         ...
     }
 
+    /**
+     * 유저 경비 저장
+     * @return
+     */
     @ExceptionHandler(RuntimeException.class)
-    @PutMapping("/approval")
+    @PutMapping("/approval/savePayment")
     public String savePayment(...) {
           ...
     }
@@ -762,16 +783,24 @@ public class ApprovalController {
 ```
 
 - <u>만약 컨트롤러가 **1개**가 아닐 경우?</u>
-- 각각의 컨트롤러마다 일일이 **@ExceptionHandler**(에러.class)를 작성한다?
-  - ApprovalController
-  - BoardController
-  - UserController
-  - AdminController...
+- 각각의 컨트롤러 안에 존재하는 메서드에 일일이 **@ExceptionHandler**(에러.class)를 작성한다?
+  - `ApprovalController`
+  - `BoardController`
+  - `UserController`
+  - `AdminController`
+  - `PaymentController`
 
 ### 공통 예외 처리
 
+#### CommonExceptionEntity 생성
+
 ```java
-// 1. CommonExceptionEntity 생성
+package com.crashboard.SpringBootCrashboardProject.common.response;
+
+import lombok.Builder;
+import lombok.Getter;
+import lombok.ToString;
+
 @Getter
 @ToString
 public class CommonExceptionEntity {
@@ -787,105 +816,141 @@ public class CommonExceptionEntity {
 }
 ```
 
+#### ExceptionEnum 생성
+
 ```java
-// 2. ExceptionEnum 생성
-@Getter
+package com.crashboard.SpringBootCrashboardProject.common.enums;
+
+import lombok.Getter;
+import lombok.ToString;
+import org.springframework.http.HttpStatus;
+
+//@Getter
 @ToString
 public enum ExceptionEnum {
-    RUNTIME_EXCEPTION(HttpStatus.BAD_REQUEST, "E001"),
-    INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E002"),
-    ;
+  RUNTIME_EXCEPTION(HttpStatus.BAD_REQUEST, "E001"),
+  INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E002"),
+  ;
 
-    private final HttpStatus status;
-    private final String code;
-    private String message;
+  private final HttpStatus status;
+  private final String code;
+  private String message;
 
-    ExceptionEnum(HttpStatus status, String code) {
-        this.status = status;
-        this.code = code;
-    }
+  ExceptionEnum(HttpStatus status, String code) {
+    this.status = status;
+    this.code = code;
+  }
 
-    ExceptionEnum(HttpStatus status, String code, String message) {
-        this.status = status;
-        this.code = code;
-        this.message = message;
-    }
+  ExceptionEnum(HttpStatus status, String code, String message) {
+    this.status = status;
+    this.code = code;
+    this.message = message;
+  }
+
+  public HttpStatus getStatus() {
+    return status;
+  }
+
+  public String getCode() {
+    return code;
+  }
+
+  public String getMessage() {
+    return message;
+  }
 }
+
 ```
 
-```java
-// Custom Exception
-@Getter
-public class CommonException extends RuntimeException {
+#### Custom Exception 생성
 
+```java
+package com.crashboard.SpringBootCrashboardProject.common.response;
+
+import com.crashboard.SpringBootCrashboardProject.common.enums.ExceptionEnum;
+import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
+
+//@Getter
+public class CommonException extends RuntimeException { 
     private ExceptionEnum error;
 
     public CommonException(ExceptionEnum error) {
         this.error = error;
     }
+
+    public ExceptionEnum getError() {
+        return error;
+    }
 }
+
 ```
 
+#### ExceptionAdvice 생성
+
 ```java
-// Handling All(Controller) Exception
-@RestControllerAdvice
 @Slf4j
+@RestControllerAdvice
+// public class ApiExceptionAdvice extends ResponseEntityExceptionHandler {
 public class ApiExceptionAdvice {
 
     /**
      *  Handle CommonException
      */
-    @ExceptionHandler({CommonException.class})
-    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request,
-            final CommonException e) {
-        log.debug("=> ApiException!");
-
-        return ResponseEntity
-                .status(e.getError().getStatus())
-                .body(CommonExceptionEntity.builder()
-                        .errorCode(e.getError().getCode())
-                        .errorMessage(e.getError().getMessage())
-                        .build());
+    @ExceptionHandler( value = { CustomException.class } )
+    public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final CustomException e) {
+      log.debug("🚀 CommonException e.getError().getStatus() = {} ", e.getError().getStatus());
+      log.debug("🚀 CommonException e.getError().getCode() = {} ", e.getError().getCode());
+      log.debug("🚀 CommonException e.getError().getMessage() = {} ", e.getError().getMessage());
+  
+      return ResponseEntity
+              .status(e.getError().getStatus())
+              .body(ErrorResponse.builder()
+                      .errorCode(e.getError().getCode())
+                      .errorMessage(e.getError().getMessage())
+                      .build());
     }
 
     /**
      *  Handle RuntimeException
      */
-    @ExceptionHandler({RuntimeException.class})
-    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request,
-            final RuntimeException e) {
-        log.debug("=> RuntimeException");
-
-        e.printStackTrace();
-        return ResponseEntity
-                .status(ExceptionEnum.RUNTIME_EXCEPTION.getStatus())
-                .body(CommonExceptionEntity.builder()
-                        .errorCode(ExceptionEnum.RUNTIME_EXCEPTION.getCode())
-                        .errorMessage(e.getMessage())
-                        .build());
+    @ExceptionHandler( value = { RuntimeException.class } )
+    public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final RuntimeException e) {
+      log.debug("🚀 RuntimeException e.getMessage() = {} ", e.getMessage());
+      log.debug("ExceptionEnum.RUNTIME_EXCEPTION.getStatus() = {} ", ErrorCode.RUNTIME_EXCEPTION.getStatus());
+      log.debug("ExceptionEnum.RUNTIME_EXCEPTION.getCode() = {} ", ErrorCode.RUNTIME_EXCEPTION.getCode());
+  
+      //e.printStackTrace();
+      return ResponseEntity
+              .status(ErrorCode.RUNTIME_EXCEPTION.getStatus())
+              .body(ErrorResponse.builder()
+                      .errorCode(ErrorCode.RUNTIME_EXCEPTION.getCode())
+                      .errorMessage(e.getMessage())
+                      .build());
     }
 
     /**
      *  Handle Exception
      */
-    @ExceptionHandler({Exception.class})
-    public ResponseEntity<CommonExceptionEntity> exceptionHandler(HttpServletRequest request,
-            final Exception e) {
-        log.debug("=> Exception");
-
-        e.printStackTrace();
-        return ResponseEntity
-                .status(ExceptionEnum.INTERNAL_SERVER_ERROR.getStatus())
-                .body(CommonExceptionEntity.builder()
-                        .errorCode(ExceptionEnum.INTERNAL_SERVER_ERROR.getCode())
-                        .errorMessage(e.getMessage())
-                        .build());
+    @ExceptionHandler( value = { Exception.class } )
+    public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final Exception e) {
+      log.debug("🚀 Exception e.getMessage() = {} ", e.getMessage());
+      log.debug("ExceptionEnum.INTERNAL_SERVER_ERROR.getStatus() = {} ", ErrorCode.INTERNAL_SERVER_ERROR.getStatus());
+      log.debug("ExceptionEnum.INTERNAL_SERVER_ERROR.getCode() = {} ", ErrorCode.INTERNAL_SERVER_ERROR.getCode());
+  
+      //e.printStackTrace();
+      return ResponseEntity
+              .status(ErrorCode.INTERNAL_SERVER_ERROR.getStatus())
+              .body(ErrorResponse.builder()
+                      .errorCode(ErrorCode.INTERNAL_SERVER_ERROR.getCode())
+                      .errorMessage(e.getMessage())
+                      .build());
     }
 }
 ```
 
 - 스프링 **공통 예외 처리** 코드.
-- **하나의 컨트롤러**(@Controller)에서 예외 처리 한 부분을 공통 모듈을 생성하여 처리한다.
+- **하나의 컨트롤러**(@Controller)에서 예외처리 한 부분을 공통 모듈을 생성하여 처리한다.
 
 ## 결론
 
@@ -897,6 +962,7 @@ public class ApiExceptionAdvice {
 
 **참고 자료**
 
+- [Spring Exception Handler](https://bcp0109.tistory.com/303)
 - [좋은 Exception 처리](https://www.slipp.net/questions/350)
 - [백기선님 스타디 (예외 처리)](https://blog.baesangwoo.dev/posts/java-livestudy-9week/)
 - [throws와 throw의 차이](https://wonyong-jang.github.io/java/2020/07/27/Java-throws-throw.html)
