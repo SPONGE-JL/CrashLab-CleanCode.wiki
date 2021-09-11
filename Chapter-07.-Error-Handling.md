@@ -607,10 +607,7 @@ public void addTotalPay() {
 ```java
 public List<Employee> getEmployees() {
     List<Employee> employeeList = employeeDAO.getEmployees(); // Get Data from DB
-    if(null == employeeList) {
-        return Collections.emptyList(); // 특수 사례 객체 - 빈 List 객체를 반환  
-    }
-    return employeeList;
+    return (employeeList.size() > 0) ? employeeList : Collection.emptyList();
 }
 ```
 
