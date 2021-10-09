@@ -22,7 +22,7 @@ Read and talk about [Clean Code](https://enos.itcollege.ee/~jpoial/oop/naited/Cl
 
 8. 경계 - [Boundaries](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-08.-Boundaries)  
 
-9. 단위 테스트 - [Unit Tests](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests)  
+9. 단위 테스트 - [Unit Tests](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests)
    : [Part.1](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.1)
    / [Part.2](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.2)
 
