@@ -20,9 +20,9 @@
 
 📌 [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures)  
 
-> [Part.1 Object/Procedural Oriented](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.1)  
->
-> [Part.2 Law of Demeter](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.2)
+- [Part.1 Object/Procedural Oriented](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.1)  
+
+- [Part.2 Law of Demeter](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.2)
 
 ## Remains
 
@@ -34,9 +34,9 @@ ongoing! 🍀
 
 📌 [Unit Tests](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests)
 
-> [Part.1 Basic](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.1)  
->
-> [Part.2 Practice](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.2)
+- [Part.1 Basic](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.1)  
+
+- [Part.2 Practice](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.2)
 
 📌 [Classes](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-10.-Classes)
 
