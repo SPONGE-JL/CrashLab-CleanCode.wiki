@@ -32,16 +32,13 @@ Read and talk about [Clean Code](https://enos.itcollege.ee/~jpoial/oop/naited/Cl
 
 12. 창발성 - [Emergence](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-12.-Emergence)  
 
----
+13. (skip) 동시성 - [Concurrency](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-13.-Concurrency)  
 
-13. 동시성 - [Concurrency](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-13.-Concurrency)  
+14. (skip) 점짐적인 개선 - [Successive Refinement](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-14.-Successive-Refinement)  
 
-14. 점짐적인 개선 - [Successive Refinement](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-14.-Successive-Refinement)  
+15. (skip) JUnit 들여다보기 - [JUnit Internals](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-15.-JUnit-Internals)  
 
-15. JUnit 들여다보기 - [JUnit Internals](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-15.-JUnit-Internals)  
-
-16. SerialDate 리팩터링 - [Refactoring SerialDate](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-16.-Refactoring-SerialDate)  
-
+16. (skip) SerialDate 리팩터링 - [Refactoring SerialDate](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-16.-Refactoring-SerialDate)  
 
 ### How to prepare each seminar on 'Git-Flow'
 
