@@ -2,11 +2,6 @@
 
 Read and talk about [Clean Code](https://enos.itcollege.ee/~jpoial/oop/naited/Clean%20Code.pdf) (of Robert C. Martin) by [Crash Study Team](#crash-study-team-members).
 
-## How to prepare each seminar on 'Git-Flow'
-
-- [Prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites)  
-- [How to use](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/How-to-use)  
-
 ## Contents
 
 1. 깨끗한 코드 - [Clean Code](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-01.-Clean-Code)  
@@ -46,3 +41,9 @@ Read and talk about [Clean Code](https://enos.itcollege.ee/~jpoial/oop/naited/Cl
 15. JUnit 들여다보기 - [JUnit Internals](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-15.-JUnit-Internals)  
 
 16. SerialDate 리팩터링 - [Refactoring SerialDate](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-16.-Refactoring-SerialDate)  
+
+
+### How to prepare each seminar on 'Git-Flow'
+
+- [Prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites)  
+- [How to use](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/How-to-use)
