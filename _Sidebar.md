@@ -1,12 +1,12 @@
-# [Home](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Home)
+# [Wiki-Home](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Home)
 
-# Preparing
+# Suite-up
 
 📔 [Prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites)
 
 📔 [How to use](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/How-to-use)
 
-# Posts
+# Artifacts
 
 📌 [Clean Code](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-01.-Clean-Code)  
 
@@ -20,11 +20,11 @@
 
 📌 [Objects and Data Structures](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures)  
 
-  🧷 [Part.1 Object/Procedural Oriented](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.1)  
+> [Part.1 Object/Procedural Oriented](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.1)  
+>
+> [Part.2 Law of Demeter](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.2)
 
-  🧷 [Part.2 Law of Demeter](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-06.-Objects-and-Data-Structures-Part.2)
-
-# Stand-by
+## Remains
 
 ongoing! 🍀
 
@@ -34,9 +34,9 @@ ongoing! 🍀
 
 📌 [Unit Tests](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests)
 
-  🧷 [Part.1 Basic](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.1)  
-
-  🧷 [Part.2 Practice](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.2)
+> [Part.1 Basic](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.1)  
+>
+> [Part.2 Practice](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.2)
 
 📌 [Classes](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-10.-Classes)
 
@@ -46,10 +46,10 @@ ongoing! 🍀
 
 up-to-here! 🚀
 
-📌 [Concurrency](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-13.-Concurrency)
+🧷 [Concurrency](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-13.-Concurrency)
 
-📌 [Successive Refinement](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-14.-Successive-Refinement)
+🧷 [Successive Refinement](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-14.-Successive-Refinement)
 
-📌 [JUnit Internals](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-15.-JUnit-Internals)
+🧷 [JUnit Internals](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-15.-JUnit-Internals)
 
-📌 [Refactoring SerialDate](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-16.-Refactoring-SerialDate)
+🧷 [Refactoring SerialDate](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-16.-Refactoring-SerialDate)
