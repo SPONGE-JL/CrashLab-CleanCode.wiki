@@ -40,6 +40,8 @@ Read and talk about [Clean Code](https://enos.itcollege.ee/~jpoial/oop/naited/Cl
 
 16. (skip) SerialDate 리팩터링 - [Refactoring SerialDate](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-16.-Refactoring-SerialDate)  
 
+---
+
 ### How to prepare each seminar on 'Git-Flow'
 
 - [Prerequisites](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Prerequisites)  
