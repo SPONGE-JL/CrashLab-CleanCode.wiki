@@ -468,7 +468,7 @@ _**<u>코드의 유연성, 유지보수성, 재사용성을 제공하는 버팀�
 처음부터 특수 API를 설계해서 시작하지 않는다. <del>(하기도 힘들다.)</del>  
 계속되는 리팩터링을 통해 개선하고 풍부하게 표현하도록 발전시키는 것이다.
 
-> 인텔리제이(IntelliJ)와 코틀린(Kotlin)으로 유명한 JetBrain 사의 MPS는 이 DSL을 위하 고안된 IDE이다.
+> 인텔리제이(IntelliJ)와 코틀린(Kotlin)으로 유명한 JetBrain 사의 MPS는 이 DSL을 위하 고안된 IDE이다.  
 > (상용툴이니 아래 소개를 통해 존재여부 정도는 알아두자.)
 >
 > ![jetbrain-mps-intro](https://img.youtube.com/vi/9JipsZTclsw/maxresdefault.jpg)(<https://www.youtube.com/watch?v=9JipsZTclsw>)
