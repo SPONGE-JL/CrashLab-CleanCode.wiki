@@ -6,10 +6,10 @@
 
 각 언어의 표준 테스트 라이브러리를 알아보고 TDD를 실습해보자.
 
-## [TDD on Node](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.2-TDD-on-Node)
+## [TTD on Front-end (React.js)](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.2-TDD-on-Front-end-(React.js))
 
 `TODO`
 
-## [TDD on JVM](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.2-TDD-on-JVM) 
+## [TDD on Back-end (Spring)](https://github.com/SPONGE-JL/CrashLab-CleanCode/wiki/Chapter-09.-Unit-Tests-Part.2-TDD-on-Back-end-(Spring))
 
 `TODO`
