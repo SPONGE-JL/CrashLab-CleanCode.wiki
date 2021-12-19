@@ -1,8 +1,6 @@
 2021.11.27 (SAT) 10:00-11:40 (100mins)  
 🚀 **Lead by. '[Sunghyun Kim](https://github.com/dev-chloe)'**
 
-# Chapter 10. Classes
-
 ## 클래스 체계
 
 - [표준 자바에 관례 따른 클래스의 정의](https://gist.github.com/dev-chloe/470a4adfedf49a640a1bc8aa23a63a02)
