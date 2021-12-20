@@ -302,14 +302,3 @@ public class LogTest {
 
 > 개인적인 느낌 : 외부 코드에 휘둘리지 않는다는 것을 외부 의존성에 대해서는 의도한 대로 동작한 것을 확인하는 정도만 신경 써도 괜찮다는 의미로 이해 했으며, 내부 동작이 어떤지는 블랙박스 마냥 여기고, 반환하는 데이터를 어떻게 가공할 것인지에 대해 로직 구현에 집중하라는 의미로 와닿다.
 
-
-
-## CleanCode Study Members
-
-| **Name**             | **GitHub**                                    | **Profile**                                        |
-| :------------------- | :-------------------------------------------- | :------------------------------------------------- |
-| 이정렬 (Jeongyeol Lee) | [sponge](https://github.com/SPONGE-JL)        | [LinkedIn](https://www.linkedin.com/in/sponge-jl/) |
-| 김성현 (Sunghyun Kim)  | [dev-chloe](https://github.com/dev-chloe)     |                                                    |
-| 강기훈 (KiHoon Kang)   | [dev-river](https://github.com/dev-river)     | [LinkedIn](https://www.linkedin.com/in/dev-river/) |
-| 원영식 (YoungSik Won)  | [youngsikwon](https://github.com/youngsikwon) |                                                    |
-| 김수진 (Sujin Kim)     | [sujin](https://github.com/devSujinKim)       |                                                    |
